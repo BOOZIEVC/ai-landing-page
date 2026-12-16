@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<script>document.documentElement.classList.add("js")</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דף נחיתה AI לארגונים</title>
+<meta name="claude:search" content="טיוטת דף נחיתה בעברית לעסק של אדם אחד שמלמד צוותים לעבוד עם AI ובונה איתם דשבורדים, אתרים, משחקים ותוכנות. הדף מציג שירותים, חבילות שעות, דוגמאות שימוש, תעודות והתמחויות, ושאלות נפוצות. עיצוב בתכלת קרח, כחול כהה וורוד חם, עם איור של שולחן עבודה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Rubik:wght@500;700&family=Heebo:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f8);--soft:light-dark(#3c5a66,#a9c6d0);--card:light-dark(#ffffff,#0c3242);--deep:#06222e;--ice:#dff1f7;--pink:#ff2e7e;--line:light-dark(#b9dbe6,#1c4a5c);--ice2:light-dark(#c8e7f1,#0f3a4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Heebo,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Rubik,Heebo,sans-serif;font-weight:700;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.2vw,54px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.draft{background:var(--pink);color:#fff;text-align:center;padding:8px 16px;font-size:14px;font-weight:500}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--ice)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:Rubik,sans-serif;font-weight:700;font-size:19px;margin-inline-end:auto}
+.brand small{display:block;font:400 13px Heebo,sans-serif;opacity:.75}
+nav .links{display:flex;gap:18px;overflow-x:auto;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85;flex:none;padding:10px 0}
+nav .links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;text-decoration:none;border:0}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:14.5px}
+.who span{background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+svg.art{width:100%;height:auto;display:block}
+.art .t{font:700 15px Rubik,Heebo,sans-serif;fill:var(--ink)}
+.art .ts{font:500 12.5px Heebo,sans-serif;fill:var(--soft)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.ink{background:var(--deep);color:var(--ice)}
+.ink p,.ink .soft{color:#a9c6d0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ink .cap{background:#0c3242;border-color:#1c4a5c;color:var(--ice)}
+.cap .ic{width:44px;height:44px;margin-bottom:12px}
+.cap p{margin:0;font-size:15.5px}
+.cap ul{margin:.6em 0 0;padding-inline-start:1.1em;font-size:15px}
+.tag{display:inline-block;font-size:13px;color:var(--pink);font-weight:700;margin-bottom:6px}
+.sub{color:var(--soft);max-width:70ch}
+.ink .sub{color:#a9c6d0}
+.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;border-top:2px solid var(--ink)}
+.formats>div{padding:22px 0 22px 22px;border-bottom:1px solid var(--line)}
+.formats dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:10px 0 0;font-size:15px}
+.formats dt{color:var(--soft)}.formats dd{margin:0}
+.pack{margin-top:34px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:center;margin-bottom:12px}
+.bar{display:flex;height:42px;border-radius:10px;overflow:hidden;gap:3px}
+.seg{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff;padding:0 6px;text-align:center;line-height:1.15}
+.k1{background:var(--deep)}.k2{background:#2a7d97}.k3{background:var(--pink)}.k4{background:#7fbfd3;color:#06222e}
+:root[data-theme=dark] .k1{background:#e6f4f8;color:#06222e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k1{background:#e6f4f8;color:#06222e}}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-inline-start:204px}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}.ticks{margin-inline-start:0}.seg{font-size:12px}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.case{background:#0c3242;border-radius:18px;padding:22px;border:1px solid #1c4a5c}
+.case h3{color:#fff}
+.case .st{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:15px;margin:0}
+.case .st dt{color:var(--pink);font-weight:700}.case .st dd{margin:0;color:#cfe3ea}
+.note{font-size:13.5px;color:#a9c6d0;margin-top:16px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+.creds{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.creds li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.creds b{font-weight:500}.creds span{color:var(--soft);font-size:14px;white-space:nowrap}
+.creds small{grid-column:1/-1;color:var(--soft);font-size:13.5px}
+.blank{color:var(--pink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+.chips span{background:var(--ice2);padding:6px 12px;border-radius:999px;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;counter-reset:s}
+.steps div{border-top:4px solid var(--pink);padding-top:14px}
+.steps div::before{counter-increment:s;content:counter(s);font:700 42px "Space Grotesk",sans-serif;display:block;line-height:1;margin-bottom:8px}
+.steps p{font-size:15.5px;margin:0}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;min-height:44px;list-style-position:inside}
+details p{color:var(--soft)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.cbtn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;color:#06222e;background:#dff1f7;transition:transform .2s,box-shadow .2s}
+.cbtn svg{width:20px;height:20px}
+.cbtn.wa{background:#25d366;color:#06222e}.cbtn.mail{background:#ff2e7e;color:#fff}.cbtn.li{background:#0a66c2;color:#fff}
+.cbtn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0006}
+.cbtn.off{opacity:.45;pointer-events:none}
+.cl a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.cl{list-style:none;margin:0;padding:0;font-size:17px}
+.cl li{display:grid;grid-template-columns:90px 1fr;padding:12px 0;border-bottom:1px solid #1c4a5c}
+.cl li b{color:#a9c6d0;font-weight:400}
+footer{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes flo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1,.hero .lead,.hero .ctas,.hero .who{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead{animation-delay:.12s}.hero .ctas{animation-delay:.24s}.hero .who{animation-delay:.36s}
+.art{animation:up 1s .1s both}
+.art .f1{animation:flo 6s ease-in-out infinite}.art .f2{animation:flo 7s 1s ease-in-out infinite}.art .f3{animation:flo 5.5s .5s ease-in-out infinite}.art .f4{animation:flo 6.5s 1.6s ease-in-out infinite}
+.art .gb rect{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.art .gb rect:nth-child(2){animation-delay:.1s}.art .gb rect:nth-child(3){animation-delay:.2s}.art .gb rect:nth-child(4){animation-delay:.3s}.art .gb rect:nth-child(5){animation-delay:.4s}.art .gb rect:nth-child(6){animation-delay:.5s}
+.art .ln{stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1.4s .8s ease-out forwards}
+.art .play{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+.art .hero-sprite{animation:hop 1.6s ease-in-out infinite}
+.art .ring{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.cap,.case{transition:transform .25s,box-shadow .25s,border-color .25s}
+.cap:hover,.case:hover{transform:translateY(-4px);box-shadow:0 14px 30px -12px rgba(6,34,46,.35);border-color:var(--pink)}
+.cap .ic{transition:transform .35s}.cap:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px var(--pink)}
+.seg{transform-origin:right;transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .bar:not(.in) .seg{transform:scaleX(0)}
+.steps div{transition:border-color .3s}.steps div:hover{border-color:var(--ink)}
+nav{transition:box-shadow .3s}nav.sh{box-shadow:0 8px 24px -12px rgba(0,0,0,.5)}
+details p{animation:up .35s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .bar .seg{transform:none}.art .ln{stroke-dashoffset:0}}
+
+</style>
+</head>
+<body>
+<div class="draft">טיוטה פרטית לעיון. שם העסק, פרטי הקשר וחלק מהפרטים האישיים עוד יתווספו.</div>
+
+<nav aria-label="ניווט ראשי">
+  <div class="wrap">
+    <div class="brand">שם העסק <small>דור · ייעוץ, הדרכה ובנייה עם AI</small></div>
+    <div class="links">
+      <a href="#build">מה אני בונה</a>
+      <a href="#formats">איך עובדים</a>
+      <a href="#cases">דוגמאות</a>
+      <a href="#about">עליי ותעודות</a>
+      <a href="#faq">שאלות</a>
+    </div>
+    <a class="btn" href="#contact">לשיחת היכרות</a>
+  </div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>מלמד צוותים לעבוד עם AI, ובונה איתם את הכלים שהם צריכים</h1>
+      <p class="lead">סדנאות לצוותים, ליווי אישי ובנייה משותפת של דשבורדים, אתרים, משחקים ותוכנות. לעסקים, למכללות ולאוניברסיטאות, בחבילות שעות שמותאמות לכם.</p>
+      <div class="ctas">
+        <a class="btn" href="#contact">לתיאום שיחת היכרות</a>
+        <a class="btn ghost" href="#build">מה אפשר לבנות</a>
+      </div>
+      <div class="who"><span>יועץ ארגוני ומפתח עסקי</span><span>OpenAI ו-IBM: תעודות מקצועיות</span><span>בונה בעצמו עם Claude Code ו-Codex</span></div>
+    </div>
+    <svg class="art" viewBox="0 0 560 430" role="img" aria-label="איור של שולחן עבודה: מחשב נייד עם דשבורד, טלפון עם סרטון, חוברת ומסך משחק">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3242"/><stop offset="1" stop-color="#06222e"/></linearGradient>
+        <linearGradient id="vid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2e7e"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>
+        <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3e3"/><stop offset="1" stop-color="#7fbfd3"/></linearGradient>
+      </defs>
+      <circle cx="300" cy="200" r="190" fill="var(--ice2)"/>
+      <circle class="ring" cx="300" cy="200" r="206" fill="none" stroke="#ff2e7e" stroke-width="2" stroke-dasharray="4 14" opacity=".55"/>
+      <rect x="20" y="330" width="520" height="70" rx="14" fill="url(#desk)"/>
+      <ellipse cx="270" cy="352" rx="190" ry="12" fill="#06222e" opacity=".18"/>
+      <!-- brochure -->
+      <g class="f2"><g transform="translate(36 186) rotate(-8)">
+        <path d="M0 0 L70 10 L70 130 L0 120Z" fill="#ffffff"/>
+        <path d="M70 10 L140 0 L140 120 L70 130Z" fill="#eef7fa"/>
+        <path d="M70 10 L70 130" stroke="#b9dbe6" stroke-width="2"/>
+        <rect x="10" y="18" width="50" height="30" rx="4" fill="#2a7d97"/>
+        <rect x="10" y="58" width="48" height="5" rx="2" fill="#06222e" opacity=".55"/>
+        <rect x="10" y="70" width="40" height="5" rx="2" fill="#06222e" opacity=".3"/>
+        <rect x="10" y="82" width="44" height="5" rx="2" fill="#06222e" opacity=".3"/>
+        <rect x="80" y="20" width="50" height="6" rx="2" fill="#ff2e7e"/>
+        <rect x="80" y="34" width="46" height="5" rx="2" fill="#06222e" opacity=".3"/>
+        <rect x="80" y="46" width="50" height="5" rx="2" fill="#06222e" opacity=".3"/>
+        <circle cx="105" cy="88" r="18" fill="#7fbfd3"/>
+      </g></g>
+      <text class="t" x="108" y="182" text-anchor="middle">חוברת</text>
+      <!-- laptop -->
+      <g class="f1"><g transform="translate(150 96)">
+        <rect x="0" y="0" width="270" height="176" rx="12" fill="#06222e"/>
+        <rect x="10" y="10" width="250" height="156" rx="6" fill="url(#scr)"/>
+        <rect x="22" y="22" width="68" height="34" rx="5" fill="#0f3a4b"/>
+        <rect x="98" y="22" width="68" height="34" rx="5" fill="#0f3a4b"/>
+        <rect x="174" y="22" width="74" height="34" rx="5" fill="#ff2e7e"/>
+        <rect x="30" y="30" width="34" height="6" rx="2" fill="#7fbfd3"/><rect x="30" y="41" width="22" height="8" rx="2" fill="#e6f4f8"/>
+        <rect x="106" y="30" width="34" height="6" rx="2" fill="#7fbfd3"/><rect x="106" y="41" width="26" height="8" rx="2" fill="#e6f4f8"/>
+        <rect x="182" y="30" width="34" height="6" rx="2" fill="#ffd0e1"/><rect x="182" y="41" width="30" height="8" rx="2" fill="#fff"/>
+        <g class="gb" fill="#7fbfd3">
+          <rect x="30" y="118" width="16" height="38"/><rect x="54" y="98" width="16" height="58"/><rect x="78" y="108" width="16" height="48"/><rect x="102" y="84" width="16" height="72"/><rect x="126" y="122" width="16" height="34"/>
+        <rect x="150" y="70" width="16" height="86" fill="#ff2e7e"/>
+        </g>
+        <path class="ln" d="M176 140 L200 116 L222 124 L248 86" fill="none" stroke="#e6f4f8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-26 176 L296 176 L280 196 L-10 196Z" fill="#0c3242"/>
+        <path d="M-26 176 L296 176 L294 180 L-24 180Z" fill="#2a7d97"/>
+        <rect x="110" y="184" width="50" height="5" rx="2" fill="#06222e"/>
+      </g></g>
+      <text class="t" x="285" y="84" text-anchor="middle">דשבורד</text>
+      <!-- game -->
+      <g class="f3"><g transform="translate(430 70)">
+        <rect x="0" y="0" width="106" height="84" rx="12" fill="#06222e"/>
+        <rect x="8" y="8" width="90" height="56" rx="5" fill="#2a7d97"/>
+        <rect x="8" y="52" width="90" height="12" fill="#1c5a6e"/>
+        <g class="hero-sprite" fill="#ff2e7e"><rect x="26" y="28" width="12" height="12"/><rect x="38" y="22" width="6" height="6"/><rect x="38" y="34" width="6" height="12"/><rect x="20" y="40" width="6" height="6"/></g>
+        <g fill="#e6f4f8"><rect x="64" y="38" width="8" height="8"/><rect x="78" y="30" width="8" height="8"/><rect x="72" y="20" width="4" height="4"/></g>
+        <circle cx="22" cy="74" r="5" fill="#7fbfd3"/><circle cx="84" cy="74" r="5" fill="#ff2e7e"/>
+      </g></g>
+      <text class="t" x="483" y="176" text-anchor="middle">משחק</text>
+      <!-- phone -->
+      <g class="f4"><g transform="translate(408 196) rotate(6)">
+        <rect x="0" y="0" width="86" height="160" rx="14" fill="#06222e"/>
+        <rect x="6" y="8" width="74" height="144" rx="9" fill="url(#vid)"/>
+        <g class="play"><circle cx="43" cy="66" r="20" fill="#fff" opacity=".92"/>
+        <path d="M37 55 L54 66 L37 77Z" fill="#ff2e7e"/></g>
+        <rect x="14" y="116" width="58" height="7" rx="3" fill="#fff"/>
+        <rect x="20" y="128" width="46" height="6" rx="3" fill="#fff" opacity=".7"/>
+      </g></g>
+      <text class="t" x="408" y="384" text-anchor="middle">סרטון</text>
+      <!-- code tile -->
+      <g transform="translate(206 300)">
+        <rect x="0" y="0" width="150" height="44" rx="10" fill="#ffffff"/>
+        <rect x="12" y="12" width="40" height="6" rx="3" fill="#2a7d97"/><rect x="58" y="12" width="56" height="6" rx="3" fill="#ff2e7e"/>
+        <rect x="22" y="26" width="70" height="6" rx="3" fill="#06222e" opacity=".4"/><rect x="98" y="26" width="30" height="6" rx="3" fill="#7fbfd3"/>
+      </g>
+      <text class="ts" x="281" y="384" text-anchor="middle">תוכנה וקוד</text>
+      <text class="ts" x="110" y="384" text-anchor="middle">אתר ודף נחיתה</text>
+      <g transform="translate(62 330)">
+        <rect x="0" y="0" width="96" height="34" rx="6" fill="#fff"/><rect x="0" y="0" width="96" height="9" rx="4" fill="#06222e"/>
+        <rect x="8" y="15" width="40" height="5" rx="2" fill="#ff2e7e"/><rect x="8" y="24" width="60" height="4" rx="2" fill="#06222e" opacity=".3"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band ink" id="build">
+  <div class="wrap">
+    <h2>מה אני בונה עם AI</h2>
+    <p class="sub">כל תוצר נבנה איתכם, על החומרים שלכם, ונמסר עם הוראות כדי שתוכלו לעדכן ולשחזר אותו לבד.</p>
+    <div class="grid" id="caps"></div>
+  </div>
+</section>
+
+<section class="band" id="formats">
+  <div class="wrap">
+    <h2>ארבע דרכים לעבוד איתי, ועוד ליווי חודשי</h2>
+    <p class="sub">אפשר לקנות כל אחת לבד, או לשלב אותן בחבילת שעות. שתי שאלות קובעות מה מתאים: כמה אנשים ישתתפו, והאם יש משהו מסוים שאתם רוצים לצאת איתו.</p>
+    <div class="formats" id="fmts"></div>
+
+    <div class="pack">
+      <h3>איך אפשר לחלק חבילה של 6 שעות</h3>
+      <div id="bars"></div>
+      <div class="ticks" aria-hidden="true"><span>0</span><span>שעה 3</span><span>שעה 6</span></div>
+      <div class="legend"><span><i class="k1"></i>סדנה</span><span><i class="k2"></i>ליווי אישי</span><span><i class="k3"></i>בנייה משותפת</span><span><i class="k4"></i>הגדרה ומסירה</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ink" id="cases">
+  <div class="wrap">
+    <h2>דוגמאות למה שאפשר לבנות בכמה שעות</h2>
+    <p class="sub">ששה מקרים טיפוסיים של עסקים ומוסדות, מהבעיה ועד מה שנשאר אצלם.</p>
+    <div class="cases" id="cs"></div>
+    <p class="note">המקרים הם דוגמאות להמחשה, על נתונים ושמות בדויים. הם לא לקוחות אמיתיים.</p>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>מי אני</h2>
+      <p>אני דור, יועץ ארגוני ומפתח עסקי. אני מגיע מעולם הייעוץ והפיתוח הארגוני, ובשנים האחרונות עבדתי במכירה והטמעה של פתרונות AI ותוכנה לעסקים, לאקדמיה ולגופים ציבוריים.</p>
+      <p>היתרון שלי הוא השילוב: אני יודע לשבת עם הנהלה ולהבין מה באמת מעכב את הארגון, וגם לבנות את הפתרון בעצמי. בניתי לבד את Prompt Refiner, תוסף Chrome שמשפר פרומפטים ב-ChatGPT, Claude, Gemini ו-Grok, ואני בונה דשבורדים, אוטומציות וכלים עם Claude Code ו-Codex.</p>
+      <p>אני לוקח פרויקט מקצה לקצה לפי הערכת שעות, ומשתדל שתצאו עם משהו מעבר למה שביקשתם.</p>
+      <h3>התמחויות</h3>
+      <div class="chips" id="spec"></div>
+      <h3>כלים שאני עובד איתם</h3>
+      <div class="chips" id="tools"></div>
+    </div>
+    <div>
+      <h2>תואר ותעודות</h2>
+      <ul class="creds" id="creds"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--ice2)">
+  <div class="wrap">
+    <h2>מה קורה מהשיחה הראשונה ועד המסירה</h2>
+    <div class="steps">
+      <div><h3>שיחת היכרות</h3><p>20 דקות: מה גוזל לכם זמן, מי משתתף, ומה תרצו שיהיה לכם בסוף.</p></div>
+      <div><h3>הצעה בשעות</h3><p>הערכת שעות ברורה ותוכנית קצרה. חריגה קטנה בדרך לא מגולגלת עליכם.</p></div>
+      <div><h3>עבודה משותפת</h3><p>סדנה, מפגשים או בנייה, על החומרים והנתונים שלכם.</p></div>
+      <div><h3>מסירה ותוספת</h3><p>קבצים סופיים, הוראות לשחזור, ותוספת קטנה שלא ביקשתם אבל תשמחו בה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>שאלות נפוצות</h2>
+    <div id="qs"></div>
+  </div>
+</section>
+
+<section class="band ink contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>נקבע שיחת היכרות קצרה?</h2>
+      <p>ספרו לי מה גוזל לכם הכי הרבה זמן השבוע, ואחזור אליכם עם רעיון אחד שאפשר לבנות כבר בפגישה הראשונה.</p>
+    </div>
+    <div>
+      <div class="cbtns" id="cbtns"></div>
+      <ul class="cl" id="cl"></ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap">שם העסק · ייעוץ, הדרכה ובנייה עם AI לארגונים</div>
+</footer>
+
+<script>
+/* פרטי קשר: למלא כאן מספר טלפון בפורמט בינלאומי (למשל 9725XXXXXXXX) וכתובת לינקדאין */
+const CONTACT={email:"Dortzoobery.ai@gmail.com",phone:"",linkedin:""};
+{
+const ic={
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ li:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>',
+ tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>'};
+const ph=CONTACT.phone.replace(/\D/g,'');
+const local=ph?('0'+ph.replace(/^972/,'')).replace(/^(\d{3})(\d{3})(\d+)$/,'$1-$2-$3'):'';
+const btn=(cls,href,label,i)=>`<a class="cbtn ${cls}${href?'':' off'}" ${href?`href="${href}"`:'aria-disabled="true"'}${href&&!href.startsWith('mailto')&&!href.startsWith('tel')?' target="_blank" rel="noopener"':''}>${ic[i]}${label}</a>`;
+document.getElementById('cbtns').innerHTML=
+  btn('wa',ph?`https://wa.me/${ph}`:'','וואטסאפ','wa')+
+  btn('mail',`mailto:${CONTACT.email}`,'שליחת מייל','mail')+
+  btn('li',CONTACT.linkedin,'לינקדאין','li');
+const row=(k,v)=>`<li><b>${k}</b>${v}</li>`, blank='<span class="blank">יתווסף</span>';
+document.getElementById('cl').innerHTML=
+  row('טלפון',ph?`<a href="tel:+${ph}">${local}</a>`:blank)+
+  row('מייל',`<a href="mailto:${CONTACT.email}" dir="ltr">${CONTACT.email}</a>`)+
+  row('לינקדאין',CONTACT.linkedin?`<a href="${CONTACT.linkedin}" target="_blank" rel="noopener">לפרופיל שלי</a>`:blank)+
+  row('אזור','<span>בכל הארץ, וגם בזום</span>');
+}
+{
+const icon=(d)=>`<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#ff2e7e"/>${d}</svg>`;
+const W='fill="#fff"';
+const caps=[
+ ['דשבורדים ודוחות',`<rect x="10" y="24" width="5" height="10" ${W}/><rect x="18" y="16" width="5" height="18" ${W}/><rect x="26" y="20" width="5" height="14" ${W}/>`,'מאקסל, מדיווחי שעות, מחשבוניות או מ-CRM, לדשבורד שמראה מי מרוויח, מי מפסיד ומה השתנה החודש.',['דשבורד באקסל או בקובץ HTML שנשאר אצלכם','דוח שבועי שמתעדכן מאותו קובץ']],
+ ['אתרים ודפי נחיתה',`<rect x="10" y="12" width="24" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="10" y="12" width="24" height="5" ${W}/>`,'אתר פשוט לעסק או לקליניקה, או דף נחיתה לקמפיין, כתוב ומעוצב, עם המידע שהלקוחות שלכם מחפשים.',['טקסטים, מבנה ועיצוב','שירותים, צוות, שעות ושאלות נפוצות']],
+ ['משחקים',`<rect x="9" y="15" width="26" height="15" rx="7" ${W}/><rect x="13" y="21" width="7" height="3" fill="#ff2e7e"/><rect x="15" y="19" width="3" height="7" fill="#ff2e7e"/><circle cx="28" cy="22" r="2.2" fill="#ff2e7e"/>`,'משחקי דפדפן ללמידה, להדרכה ולגיוס עובדים: חידון לקליטת עובד חדש, משחק תרגול לסגל, או משחק קטן לקמפיין.',['משחק שעובד בדפדפן ובטלפון','תוכן מותאם לארגון שלכם']],
+ ['תוכנות וכלים',`<path d="M17 15 L11 22 L17 29 M27 15 L33 22 L27 29" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,'כלים פנימיים, תוספי דפדפן ואוטומציות שחוסכים עבודה ידנית חוזרת, נבנים עם Claude Code ו-Codex.',['אוטומציה בין מייל, אקסל ומערכות','כלי קטן לצוות במקום עבודה ידנית']],
+ ['חוברות, מצגות וסרטונים',`<path d="M12 12 L22 14 L22 32 L12 30Z M22 14 L32 12 L32 30 L22 32Z" ${W}/>`,'חוברת השקה, מצגת להנהלה או סרטון קצר לרשתות, גם בלי תקציב צילום, מתמונות מוצר ו-AI.',['טקסט, עיצוב וכתוביות בעברית','קבצים מוכנים להדפסה ולפרסום']],
+ ['שירות לקוחות ותבניות מענה',`<path d="M10 13 h24 v14 h-14 l-6 5 v-5 h-4z" ${W}/>`,'תבניות מענה לפניות חוזרות, לפי המדיניות שלכם, ו-GPT או Project שעוזר לצוות לענות מהר ובאותה רוח.',['מענה למשלוחים, החזרות ותלונות','כללים ברורים מתי מעבירים לאדם']],
+ ['ניקוי נתונים וסדר ב-CRM',`<path d="M12 13 h20 l-7 9 v9 l-6 -3 v-6z" ${W}/>`,'איחוד כפילויות, השלמת שדות ותיקון פורמטים, כדי שהמספרים בדוח באמת יהיו נכונים.',['רשימת לקוחות נקייה אחת','בדיקה של מה תוקן ומה נשאר פתוח']],
+ ['סדנאות והטמעה בארגון',`<circle cx="16" cy="17" r="4" ${W}/><circle cx="28" cy="17" r="4" ${W}/><path d="M9 32 a7 7 0 0 1 14 0z M21 32 a7 7 0 0 1 14 0z" ${W}/>`,'סדנה מעשית לצוות או לסגל, מדיניות שימוש של עמוד אחד, ותוכנית הטמעה עם שלושה שימושים שמשתלמים.',['כל משתתף יוצא עם כלים לעבודה שלו','גם לפי נהלי אבטחת המידע של הארגון']]
+];
+document.getElementById('caps').innerHTML=caps.map(c=>`<div class="cap">${icon(c[1])}<h3>${c[0]}</h3><p>${c[2]}</p><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const fm=[
+ ['סדנה לצוות','6 עד 25 עובדים, מנהלים או סגל','3 עד 6 שעות','כל משתתף בונה 3 פרומפטים או כלים לעבודה שלו, והצוות יוצא עם מדיניות שימוש של עמוד אחד.'],
+ ['ליווי אישי 1:1','מנהל, בעל עסק, חוקר או מרצה','60 עד 90 דקות למפגש','תהליך אחד מהעבודה שלכם שעובר ל-AI, עם פרומפט שמור או GPT מוכן.'],
+ ['בנייה משותפת','אדם או צוות קטן עם תוצר מוגדר','2 עד 4 שעות לתוצר','תוצר אמיתי ומוכן: דשבורד, אתר, משחק, חוברת או אוטומציה, ואתם יודעים לשחזר אותו.'],
+ ['אבחון ותוכנית הטמעה','הנהלה של עסק או יחידה באקדמיה','2 עד 3 שבועות','מיפוי תהליכים, 3 שימושים עם תועלת ברורה, בחירת כלים והערכת עלות חודשית.'],
+ ['ליווי חודשי','ארגון שכבר התחיל לעבוד עם AI','שעות קבועות בחודש','עדכון הכלים שנבנו, תשובות לצוות, וכלי חדש כשמתעורר צורך.']
+];
+document.getElementById('fmts').innerHTML=fm.map(f=>`<div><h3>${f[0]}</h3><p style="margin:0">${f[3]}</p><dl><dt>למי</dt><dd>${f[1]}</dd><dt>אורך</dt><dd>${f[2]}</dd></dl></div>`).join('');
+
+const bars=[
+ ['עסק קטן שמתחיל',[['k1',3,'סדנה'],['k2',1.5,'1:1'],['k2',1.5,'1:1']]],
+ ['מנהל או בעל עסק',[['k2',1.5,'1:1'],['k2',1.5,'1:1'],['k2',1.5,'1:1'],['k2',1.5,'1:1']]],
+ ['לקוח שרוצה תוצר',[['k4',1,'הגדרה'],['k3',2,'תוצר 1'],['k3',2,'תוצר 2'],['k4',1,'מסירה']]],
+ ['יחידה באקדמיה',[['k1',3,'סדנה לסגל'],['k3',3,'כלי ליחידה']]]
+];
+document.getElementById('bars').innerHTML=bars.map(b=>`<div class="row"><div>${b[0]}</div><div class="bar">${b[1].map(s=>`<div class="seg ${s[0]}" style="width:${s[1]/6*100}%">${s[2]}</div>`).join('')}</div></div>`).join('');
+
+const cs=[
+ ['דשבורד רווחיות למשרד רואי חשבון','השותפים לא יודעים אילו לקוחות מפסידים כסף.','דשבורד מדיווחי השעות והחשבוניות, עם ניקוי כפילויות ושקף אחד לישיבת השותפים.','קובץ שהמשרד מעדכן לבד פעם בחודש.'],
+ ['חוברת השקה וסרטון לסטודיו','השקת מוצר בלי תקציב צילום.','חוברת השקה וסרטון אנכי של 30 שניות מתמונות המוצר ו-AI, עם כתוביות בעברית.','קבצים מוכנים, ותהליך שהסטודיו חוזר עליו בהשקה הבאה.'],
+ ['סדנת AI לסגל המנהלי במכללה','הסגל משתמש ב-AI בלי כללים, ויש חשש לגבי מידע על סטודנטים.','סדנה של 3 שעות על הכלים המאושרים במכללה, לפי נוהל אבטחת המידע.','מדיניות של עמוד אחד ופרומפטים לכל משתתף.'],
+ ['אתר לקליניקה','הלקוחות מתקשרים כדי לשאול שעות, מחירים וחניה.','אתר פשוט עם שירותים, צוות, שעות, נגישות ושאלות נפוצות.','אתר שבעלת הקליניקה מעדכנת בעצמה.'],
+ ['ניקוי CRM ודוח שבועי לצוות מכירות','הנתונים מבולגנים, ואי אפשר לסמוך על הדוח.','ניקוי כפילויות ושדות חסרים, ודוח שבועי מול היעדים.','רשימה אחת נקייה ודוח שמתעדכן.'],
+ ['תבניות מענה לחנות אונליין','אותן שאלות חוזרות כל יום, וכל נציג עונה אחרת.','תבניות מענה לפי מדיניות המשלוחים וההחזרות, ועוזר שמנסח תשובה.','מענה מהיר ואחיד, וכללים מתי מעבירים לאדם.']
+];
+document.getElementById('cs').innerHTML=cs.map(c=>`<div class="case"><h3>${c[0]}</h3><dl class="st"><dt>הבעיה</dt><dd>${c[1]}</dd><dt>מה נבנה</dt><dd>${c[2]}</dd><dt>מה נשאר</dt><dd>${c[3]}</dd></dl></div>`).join('');
+
+const spec=['ייעוץ ופיתוח ארגוני','הטמעת AI בצוותים','פיתוח עסקי ומכירות','הנדסת פרומפטים','בנייה עם Claude Code ו-Codex','ניהול מוצר AI','עלויות מודלים ובחירת כלים','אוטומציות'];
+const tools=['ChatGPT','Claude','Gemini','Microsoft Copilot','Excel','Canva','Claude Code','Codex'];
+document.getElementById('spec').innerHTML=spec.map(s=>`<span>${s}</span>`).join('');
+document.getElementById('tools').innerHTML=tools.map(s=>`<span dir="ltr">${s}</span>`).join('');
+
+const creds=[
+ ['תואר בייעוץ ופיתוח ארגוני','2024 בערך','<span class="blank">שם המוסד וסוג התואר יתווספו</span>'],
+ ['OpenAI Consultative Solutions Practitioner','OpenAI · 2026',''],
+ ['OpenAI Foundational Knowledge','OpenAI · 2026',''],
+ ['Introduction to agent skills','Anthropic Academy · 2026',''],
+ ['Generative AI: Foundation Models and Platforms','IBM · Coursera · 2025',''],
+ ['Generative AI: Prompt Engineering Basics','IBM · Coursera · 2025',''],
+ ['Generative AI: Introduction and Applications','IBM · Coursera · 2025',''],
+ ['Introduction to Artificial Intelligence','IBM · Coursera · 2025',''],
+ ['Product Management, 4 קורסים','IBM ו-SkillUp · Coursera · 2025','מבוא, שותפים ובעלי עניין, אסטרטגיה ותוכנית, פיתוח ומסירה של מוצר חדש'],
+ ['Paessler PRTG Sales Professional','Paessler · 2026','']
+];
+document.getElementById('creds').innerHTML=creds.map(c=>`<li><b dir="auto">${c[0]}</b><span>${c[1]}</span>${c[2]?`<small>${c[2]}</small>`:''}</li>`).join('');
+
+const qs=[
+ ['צריך ידע קודם ב-AI?','לא. מתחילים מהעבודה היומיומית שלכם, ולא מהטכנולוגיה. מי שכבר משתמש ב-ChatGPT יתקדם מהר יותר, ומי שלא יצא עם בסיס טוב.'],
+ ['באילו כלים עובדים?','בכלים שהארגון כבר משתמש בהם או שאושרו אצלו, כמו Microsoft Copilot, ChatGPT, Claude או Gemini. אם אין עדיין כלי מאושר, אעזור לבחור.'],
+ ['מה ההבדל בין סדנה לבנייה משותפת?','סדנה מלמדת צוות לעבוד בעצמו. בבנייה משותפת אנחנו בונים יחד תוצר מוגדר, כמו דשבורד, אתר או משחק, ואתם לומדים לשחזר אותו.'],
+ ['מה עם מידע רגיש?','לפני שמתחילים בודקים יחד מה מותר להעלות לאיזה כלי. מידע אישי ומידע של לקוחות נשאר בכלים המאושרים בארגון, ואת הדשבורדים אפשר לבנות כקובץ שנשאר אצלכם.'],
+ ['מי משלם על המנויים לכלים?','הארגון משלם ישירות לספק. כך החשבון והנתונים נשארים שלכם.'],
+ ['אפשר להתחיל בקטן?','כן. אפשר להתחיל ממפגש 1:1 אחד או מבנייה של תוצר אחד, ולהמשיך רק אם זה עובד בשבילכם.']
+];
+document.getElementById('qs').innerHTML=qs.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+const nav=document.querySelector('nav');addEventListener('scroll',()=>nav.classList.toggle('sh',scrollY>10),{passive:true});
+const sel='section h2,section .sub,.cap,.formats>div,.pack h3,.case,.creds li,.chips,.steps>div,details,.cl li,.cbtns,.about p,.contact p';
+const els=[...document.querySelectorAll(sel)];
+const groups=new Map();
+els.forEach(e=>{const k=e.parentElement;const i=groups.get(k)||0;groups.set(k,i+1);e.style.setProperty('--d',Math.min(i,8)*0.07+'s');e.classList.add('rv')});
+document.querySelectorAll('.bar').forEach(b=>[...b.children].forEach((s,i)=>s.style.setProperty('--d',i*0.15+'s')));
+const show=e=>e.classList.add('in');
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){show(x.target);io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ [...els,...document.querySelectorAll('.bar')].forEach(e=>io.observe(e));
+ setTimeout(()=>[...els,...document.querySelectorAll('.bar')].forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)show(e)}),60);
+}else{[...els,...document.querySelectorAll('.bar')].forEach(show)}
+}
+</script>
+</body>
+</html>
