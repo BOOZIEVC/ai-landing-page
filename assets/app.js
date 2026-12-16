@@ -7,7 +7,7 @@
   if(!SITE[lang])lang='he';
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const AR='<span class="ar" aria-hidden="true">&larr;</span>';
-  const SLOT={hero:['waves',11],real0:['arcs',14],p0:['bars',3],p1:['nodes',5],p2:['rings',9],reasons:['arcs',2],teaser:['blocks',4],contact:['waves',21],portrait:['nodes',31]};
+  const SLOT={hero:['waves',11],real0:['arcs',14],p0:['bars',3],p1:['nodes',5],p2:['rings',9],reasons:['arcs',2],teaser:['blocks',4],cta:['rings',17],contact:['waves',21],portrait:['nodes',31]};
   const EXART=['bars','grid','blocks','nodes','arcs','rings'];
   function media(slot,alt){const im=IMG[slot];if(im&&im.src)return `<img src="${esc(im.src)}" alt="${esc(alt||im.alt||'')}" loading="${slot=='hero'?'eager':'lazy'}">`;
     const s=SLOT[slot]||(slot.startsWith('ex')?[EXART[+slot.slice(2)%6],40+ +slot.slice(2)]:['waves',1]);return art(s[0],s[1])}
@@ -31,11 +31,11 @@
   function contact(t){const c=t.contact,C=SITE.contact;const ph=(C.phone||'').replace(/\D/g,'');
     const wa=ph?`https://wa.me/${ph.replace(/^0/,'972')}`:'';
     const b=(href,label,cls)=>href?`<a class="btn ${cls}" href="${esc(href)}" ${href.startsWith('http')?'target="_blank" rel="noopener"':''}>${esc(label)}</a>`:`<span class="btn ghost soon">${esc(label)} <em>· ${esc(c.soon)}</em></span>`;
-    return `<section class="contact sec" id="contact"><div class="art">${media('contact')}</div><div class="wrap">
+    return `<section class="contact sec" id="contact"><div class="art">${media('contact')}</div><div class="wrap cwrap"><div>
       <h2 class="rv">${esc(c.title)}</h2><p class="lead rv" style="--d:120">${esc(c.lead)}</p>
       <div class="cbtns rv" style="--d:220">
         ${b('mailto:'+C.email,C.email,'light')}${b(wa,c.whatsapp,'ghost')}${b(ph?'tel:'+C.phone:'',c.phone,'ghost')}${b(C.linkedin,c.linkedin,'ghost')}
-      </div></div></section>
+      </div></div><figure class="cover rv" style="--d:200">${media('cta')}<figcaption><span>${esc(c.cover)}</span><b>${esc(t.hero.cta)}</b></figcaption></figure></div></section>
     <footer class="ftr"><div class="wrap"><span>${esc(t.brand)} · ${esc(c.foot)}</span><span>${esc(t.footNote)}</span></div></footer>`}
 
   function homePage(t){const h=t.hero,how=t.how,r=t.real,cs=t.cases;
@@ -48,11 +48,11 @@
     const max=6;
     return header(t)+`<main>
     <section class="hero"><div class="media">${media('hero')}</div><div class="wrap">
-      <div class="eyebrow rv">${esc(h.kicker)}</div>
-      <h1 class="split" id="h1">${words}</h1>
-      <p class="sub rv" style="--d:500">${esc(h.sub)}</p><p class="line rv" style="--d:620">${esc(h.line)}</p>
-      <div class="acts rv" style="--d:760"><a class="btn light" href="#contact">${esc(h.cta)} ${AR}</a><span class="note">${esc(h.ctaNote)}</span></div>
-    </div><div class="meta rv" style="--d:900">${h.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div><div class="scroll-cue"></div></section>
+      ${h.kicker?`<div class="eyebrow rv">${esc(h.kicker)}</div>`:''}
+      <h1 class="split" id="h1"><span class="hl">${words}</span></h1>
+      <p class="sub rv" style="--d:500"><span class="hl hl2">${esc(h.sub)}</span></p><p class="line rv" style="--d:620">${esc(h.line)}</p>
+      <div class="acts rv" style="--d:760"><a class="btn light" href="#contact">${esc(h.cta)} ${AR}</a>${h.ctaNote?`<span class="note">${esc(h.ctaNote)}</span>`:''}</div>
+    </div></section>
 
     <section class="intro sec"><div class="wrap">
       <div class="rv"><span class="eyebrow">${esc(t.aboutTeaser.title)}</span><h2>${esc(t.brand)}</h2></div>
@@ -65,28 +65,30 @@
         <span class="eyebrow">0${i+1}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></article>`).join('')}</div>
     </div></section>
 
-    <section class="real sec" id="real"><div class="wrap">
-      <div class="sec-head"><div><h2 class="rv">${esc(r.title)}</h2><p class="lead rv" style="--d:100">${esc(r.sub)}</p></div></div>
-      <div class="real-grid">${r.items.map(realCard).join('')}</div>
+    <section class="sec hours" id="hours" style="background:var(--mist)"><div class="wrap">
+      <div class="ruler rv" id="ruler"><h2>${esc(how.rulerTitle)}</h2><p class="rs">${esc(how.rulerSub)}</p>
+        ${how.ruler.map(row=>{let i=0;return `<div class="rrow"><span class="who">${esc(row[0])}</span><div class="bar">${row[1].map(sg=>`<span class="seg ${sg[0]}" style="--h:${sg[1]};--i:${i++}">${esc(sg[2])}</span>`).join('')}</div></div>`}).join('')}
+        <div class="scale"><span></span><div class="ticks">${[0,1,2,3,4,5,6].map(n=>`<span>${n}</span>`).join('')}</div></div>
+        <p class="rn">${esc(how.rulerNote)}</p></div>
     </div></section>
 
-    <section class="sec"><div class="wrap">
+    <section class="sec" id="build"><div class="wrap">
       <div class="sec-head"><div><h2 class="rv">${esc(cs.title)}</h2><p class="lead rv" style="--d:100">${esc(cs.sub)}</p></div>
         <div class="strip-nav rv"><button data-dir="-1" aria-label="prev">&rarr;</button><button data-dir="1" aria-label="next">&larr;</button></div></div>
       <div class="strip" id="strip">${cs.items.slice(0,max).map((c,i)=>`<article class="ex"><div class="img">${media('ex'+i,c[0])}</div><div class="in">
         <span class="tag">${esc(cs.label)}</span><h3>${esc(c[0])}</h3>
         <dl><div><dt>${esc(cs.labels[0])}</dt><dd>${esc(c[1])}</dd></div><div><dt>${esc(cs.labels[1])}</dt><dd>${esc(c[2])}</dd></div><div><dt>${esc(cs.labels[2])}</dt><dd>${esc(c[3])}</dd></div></dl>
-      </div></article>`).join('')}</div>
+      </div></article>`).join('')}<article class="ex more"><div class="in"><span class="tag">${esc(cs.label)}</span><h3>${esc(cs.more.title)}</h3><p>${esc(cs.more.text)}</p><a class="lnk" href="#contact">${esc(cs.more.cta)} ${AR}</a></div></article></div>
     </div></section>
 
-    <section class="how sec" id="how" style="padding-top:0"><div class="wrap">
+    <section class="real sec" id="real"><div class="wrap">
+      <div class="sec-head"><div><h2 class="rv">${esc(r.title)}</h2><p class="lead rv" style="--d:100">${esc(r.sub)}</p></div></div>
+      <div class="real-grid">${r.items.map(realCard).join('')}</div>
+    </div></section>
+
+    <section class="how sec" id="how"><div class="wrap">
       <div class="sec-head"><div><h2 class="rv">${esc(how.title)}</h2><p class="lead rv" style="--d:100">${esc(how.sub)}</p></div></div>
       <div class="grid">${how.steps.map((s,i)=>`<div class="step rv" style="--d:${i*120}"><span class="n">0${i+1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('')}</div>
-      <div class="ruler rv" id="ruler"><h3>${esc(how.rulerTitle)}</h3><p class="rs">${esc(how.rulerSub)}</p>
-        ${how.ruler.map(row=>{let i=0;return `<div class="rrow"><span class="who">${esc(row[0])}</span><div class="bar">${row[1].map(sg=>`<span class="seg ${sg[0]}" style="--h:${sg[1]};--i:${i++}">${esc(sg[2])}</span>`).join('')}</div></div>`}).join('')}
-        <div class="scale"><span></span><div class="ticks">${[0,1,2,3,4,5,6].map(n=>`<span>${n}</span>`).join('')}</div></div>
-        <p class="rn">${esc(how.rulerNote)}</p></div>
-      <div class="formats">${how.formats.map((f,i)=>`<div class="fmt rv" style="--d:${i*80}"><h4>${esc(f[0])}</h4><div class="t">${esc(f[2])}</div><p>${esc(f[3])}</p></div>`).join('')}</div>
     </div></section>
 
     <section class="reasons sec" style="background:var(--mist)"><div class="wrap">
@@ -94,6 +96,7 @@
       <div><h2 class="rv">${esc(t.promise.title)}</h2><ol>${t.promise.items.map((p,i)=>`<li class="rv" style="--d:${i*120}">${esc(p)}</li>`).join('')}</ol>
       <p class="wink rv" style="--d:400"><i aria-hidden="true">&#9786;</i><span>${esc(t.wink)}</span></p></div>
     </div></section>
+
 
     <section class="sec"><div class="wrap"><div class="teaser rv">
       <div class="txt"><span class="eyebrow">${esc(t.nav.about)}</span><h2>${esc(t.aboutTeaser.title)}</h2><p class="lead">${esc(t.aboutTeaser.text)}</p>

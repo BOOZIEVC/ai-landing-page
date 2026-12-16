@@ -1,4 +1,4 @@
-/* All site copy, Hebrew and English. Main page order: hero, promise, wink, pillars, how (6-hour bar + steps), faq, aboutTeaser, contact. services/cases kept for reference only. */
+/* site copy */
 window.SITE = {
  "contact": {
   "email": "Dortzoobery.ai@gmail.com",
@@ -22,19 +22,15 @@ window.SITE = {
   },
   "draft": "טיוטה פרטית. הטלפון והלינקדאין עוד יתווספו.",
   "hero": {
-   "kicker": "ייעוץ ארגוני · בינה מלאכותית",
+   "kicker": "",
    "title": "שותף לצמיחה של העסק שלכם.",
    "intro": [
     "אני דור צוברי. יש לי תואר ראשון במדעי ההתנהגות ותואר שני בייעוץ ופיתוח ארגוני.",
-    "הבינה המלאכותית נכנסה לחיים שלי בין התואר הראשון לשני, אי שם ב-2022. מאז אני משתמש בה, חוקר אותה, מייעל איתה ובונה איתה כל יום.",
     "היום אני לוקח את שני העולמות האלה, ייעוץ ארגוני ו-AI, כדי לעזור לכם לעבוד יעיל יותר ולפתח את העסק."
    ],
    "cta": "בואו נקבע שיחה קצרה",
-   "ctaNote": "20 דקות, בלי התחייבות.",
-   "meta": [
-    "לעסקים, למכללות ולאוניברסיטאות",
-    "בכל הארץ, וגם בזום"
-   ],
+   "ctaNote": "",
+   "meta": [],
    "sub": "ייעוץ ארגוני ובינה מלאכותית, לעסקים שרוצים לעבוד חכם יותר.",
    "line": "אני בונה איתכם את הכלים ומלמד את הצוות שלכם להשתמש בהם."
   },
@@ -168,7 +164,7 @@ window.SITE = {
      "מישהו לפנות אליו, תחזוקה של מה שנבנה, וכלי חדש כשצריך."
     ]
    ],
-   "rulerTitle": "מה אפשר לעשות עם 6 שעות",
+   "rulerTitle": "מה אפשר לעשות עם 6 שעות?",
    "rulerSub": "אותן 6 שעות נראות אחרת אצל כל אחד. כמה דוגמאות:",
    "rulerHoursLabel": "שעות",
    "ruler": [
@@ -178,17 +174,12 @@ window.SITE = {
       [
        "k1",
        3,
-       "סדנה"
+       "סדנה לצוות"
       ],
       [
        "k2",
-       1.5,
-       "אישי"
-      ],
-      [
-       "k2",
-       1.5,
-       "אישי"
+       3,
+       "ליווי אישי למנהל / עובד"
       ]
      ]
     ],
@@ -218,7 +209,7 @@ window.SITE = {
      ]
     ],
     [
-     "מי שרוצה תוצר",
+     "בניית תוצר / מוצר",
      [
       [
        "k4",
@@ -227,18 +218,13 @@ window.SITE = {
       ],
       [
        "k3",
-       2,
-       "תוצר"
-      ],
-      [
-       "k3",
-       2,
-       "תוצר"
+       4,
+       "בניית המוצר"
       ],
       [
        "k4",
        1,
-       "מסירה"
+       "מסירה ותיקונים"
       ]
      ]
     ],
@@ -247,13 +233,18 @@ window.SITE = {
      [
       [
        "k1",
-       3,
+       2,
        "סדנה לסגל"
       ],
       [
        "k3",
-       3,
-       "כלי ליחידה"
+       2,
+       "בניית הכלי"
+      ],
+      [
+       "k2",
+       2,
+       "הסבר והדרכה"
       ]
      ]
     ]
@@ -262,19 +253,19 @@ window.SITE = {
    "steps": [
     [
      "שיחה קצרה",
-     "20 דקות. אתם מספרים מה תקוע, ואני אומר בכנות אם אני יכול לעזור."
+     "20 דקות. אתם מספרים לי מה הבעיה, ואני אומר לכם בכנות אם אני יכול לעזור לפתור אותה."
     ],
     [
      "הצעה ברורה",
-     "כמה שעות, מה תקבלו ומתי. הכל בכתב, לפני שמתחילים."
+     "כמה שעות ייקח הפרויקט, מה תקבלו ומתי. הכל בכתב, לפני שמתחילים."
     ],
     [
-     "עבודה",
+     "עבודה משותפת",
      "על הקבצים והתהליכים שלכם, יחד עם האנשים שעושים את העבודה."
     ],
     [
-     "מסירה, ועוד משהו קטן",
-     "הכל עובר אליכם, עם הסבר איך משתמשים. ובדרך כלל גם משהו שלא ביקשתם."
+     "מסירה מלאה",
+     "אתם מקבלים את התוצר המלא, כולל הסבר איך משתמשים בו, מא׳ ועד ת׳."
     ]
    ]
   },
@@ -283,27 +274,27 @@ window.SITE = {
    "sub": "דוגמאות שכתבתי כדי להמחיש. הן בדויות, ואין בהן לקוחות או תוצאות אמיתיים.",
    "labels": [
     "הבעיה",
-    "מה בנינו",
-    "מה נשאר"
+    "מה נבנה",
+    "עם מה תישארו"
    ],
    "items": [
     [
      "דשבורד רווחיות למשרד רואי חשבון",
      "השותפים לא יודעים אילו לקוחות בעצם מפסידים להם כסף.",
-     "חיברנו את דיווחי השעות לחשבוניות, ובנינו דשבורד ושקף אחד לישיבת השותפים.",
+     "נחבר את דיווחי השעות לחשבוניות, ונבנה דשבורד ושקף אחד לישיבת השותפים.",
      "קובץ שהמשרד מעדכן לבד פעם בחודש."
     ],
     [
      "חוברת השקה וסרטון לסטודיו",
      "רוצים להשיק מוצר, ואין תקציב לצילום.",
      "חוברת וסרטון של 30 שניות מתמונות המוצר, עם כתוביות בעברית.",
-     "הם יודעים לעשות את זה שוב בהשקה הבאה."
+     "תדעו לעשות את זה שוב בהשקה הבאה."
     ],
     [
      "סדנה לסגל המנהלי במכללה",
      "כולם כבר משתמשים ב-AI, אבל אין כללים, ויש חשש לגבי מידע על סטודנטים.",
      "סדנה של 3 שעות על הכלים שהמכללה אישרה, לפי נוהל אבטחת המידע.",
-     "כללים של עמוד אחד, וכל משתתף יצא עם כלים לעבודה שלו."
+     "כללים של עמוד אחד, וכל משתתף ייצא עם כלים לעבודה שלו."
     ],
     [
      "אתר לקליניקה",
@@ -314,7 +305,7 @@ window.SITE = {
     [
      "סדר ב-CRM ודוח לצוות מכירות",
      "הנתונים מבולגנים, ואף אחד לא סומך על הדוח.",
-     "ניקינו כפילויות, השלמנו שדות, ובנינו דוח שבועי מול היעדים.",
+     "ננקה כפילויות, נשלים שדות, ונבנה דוח שבועי מול היעדים.",
      "רשימה אחת נקייה, ודוח שמתעדכן לבד."
     ],
     [
@@ -325,11 +316,16 @@ window.SITE = {
     ]
    ],
    "ctaRow": "יש לכם משהו דומה? ספרו לי עליו.",
-   "label": "דוגמה להמחשה"
+   "label": "דוגמה להמחשה",
+   "more": {
+    "title": "ועוד...",
+    "text": "אלה רק כמה דוגמאות. כל רעיון שעולה לכם, ואפשר לייעל אותו עם AI, אפשר גם לבנות.",
+    "cta": "ספרו לי על הרעיון שלכם"
+   }
   },
   "aboutTeaser": {
    "title": "קצת עליי",
-   "text": "תואר ראשון במדעי ההתנהגות, תואר שני בייעוץ ופיתוח ארגוני, ו-AI ביום-יום מאז 2022.",
+   "text": "תואר ראשון במדעי ההתנהגות ותואר שני בייעוץ ופיתוח ארגוני.",
    "link": "התארים, התעודות והניסיון"
   },
   "faq": {
@@ -389,25 +385,25 @@ window.SITE = {
    "phone": "טלפון",
    "linkedin": "לינקדאין",
    "soon": "יתווסף",
-   "foot": "ייעוץ ארגוני ובנייה עם AI · בכל הארץ, וגם בזום"
+   "foot": "ייעוץ ארגוני ובנייה עם AI",
+   "cover": "שיחה של 20 דקות"
   },
   "about": {
    "title": "עליי",
    "intro": "דור צוברי. יועץ ארגוני ומומחה בינה מלאכותית.",
    "bio": [
-    "הבינה המלאכותית נכנסה לחיים שלי בין התואר הראשון לשני, אי שם ב-2022. מאז אני משתמש בה, חוקר אותה, מייעל איתה ובונה איתה כל יום.",
     "בניתי לבד את Prompt Refiner, תוסף לכרום שמשפר פרומפטים, ואני בונה דשבורדים, אוטומציות וכלים עם Claude Code ו-Codex.",
-    "אני לוקח פרויקט מההתחלה ועד הסוף, ואוהב לתת קצת יותר ממה שסגרנו."
+    "אני לוקח פרויקט מההתחלה ועד הסוף."
    ],
    "degreeTitle": "השכלה",
    "degrees": [
     [
      "תואר שני בייעוץ ופיתוח ארגוני",
-     "שם המוסד והשנה יתווספו"
+     ""
     ],
     [
      "תואר ראשון במדעי ההתנהגות",
-     "שם המוסד והשנה יתווספו"
+     ""
     ]
    ],
    "certTitle": "תעודות והסמכות",
@@ -475,7 +471,10 @@ window.SITE = {
     "Claude Code",
     "Codex",
     "Excel",
-    "Canva"
+    "Canva",
+    "Midjourney",
+    "Runway",
+    "GitHub"
    ],
    "back": "חזרה לדף הראשי"
   },
@@ -483,11 +482,11 @@ window.SITE = {
    "title": "למה לעבוד איתי",
    "items": [
     "אני חוסך לכם כסף וזמן.",
-    "אני בונה לכם את הכלי, ומלמד אתכם להשתמש בו.",
+    "אני בונה איתכם את הכלי, ומלמד אתכם להשתמש בו.",
     "המטרה שלי? שבסוף לא תצטרכו אותי."
    ]
   },
-  "wink": "אגב, את האתר הזה בניתי בעצמי, עם AI. ככה בדיוק נראית עבודה איתי.",
+  "wink": "אגב, את האתר הזה בניתי בעצמי, עם AI. ככה בדיוק נראית העבודה איתי.",
   "pillars": {
    "title": "מה אני עושה",
    "items": [
@@ -573,19 +572,15 @@ window.SITE = {
   },
   "draft": "Private draft. Phone and LinkedIn still to come.",
   "hero": {
-   "kicker": "Organizational consulting · AI",
+   "kicker": "",
    "title": "A partner in your business’s growth.",
    "intro": [
     "I'm Dor Tzoobery. I have a BA in Behavioral Sciences and an MA in Organizational Consulting and Development.",
-    "AI came into my life between the two degrees, back in 2022. Since then I've been using it, researching it, optimizing with it and building with it every day.",
     "Today I bring those two worlds together, organizational consulting and AI, to help you work more efficiently and grow your business."
    ],
    "cta": "Book a short call",
-   "ctaNote": "20 minutes, no commitment.",
-   "meta": [
-    "For businesses, colleges and universities",
-    "Across Israel, and on Zoom"
-   ],
+   "ctaNote": "",
+   "meta": [],
    "sub": "Organizational consulting and AI, for businesses that want to work smarter.",
    "line": "I build the tools with you and teach your team to use them."
   },
@@ -719,27 +714,22 @@ window.SITE = {
      "Someone to turn to, upkeep of what we built, and a new tool when needed."
     ]
    ],
-   "rulerTitle": "What you can do with 6 hours",
+   "rulerTitle": "What can you do with 6 hours?",
    "rulerSub": "The same 6 hours look different for everyone. A few examples:",
    "rulerHoursLabel": "hours",
    "ruler": [
     [
-     "A small business getting started",
+     "A small business starting out",
      [
       [
        "k1",
        3,
-       "Workshop"
+       "Team workshop"
       ],
       [
        "k2",
-       1.5,
-       "1:1"
-      ],
-      [
-       "k2",
-       1.5,
-       "1:1"
+       3,
+       "One-on-one for a manager / employee"
       ]
      ]
     ],
@@ -769,42 +759,42 @@ window.SITE = {
      ]
     ],
     [
-     "Someone who wants a deliverable",
+     "Building a product",
      [
       [
        "k4",
        1,
-       "Scope"
+       "Definition"
       ],
       [
        "k3",
-       2,
-       "Build"
-      ],
-      [
-       "k3",
-       2,
-       "Build"
+       4,
+       "Building the product"
       ],
       [
        "k4",
        1,
-       "Handover"
+       "Delivery and revisions"
       ]
      ]
     ],
     [
-     "A university unit",
+     "An academic unit",
      [
       [
        "k1",
-       3,
-       "Faculty workshop"
+       2,
+       "Staff workshop"
       ],
       [
        "k3",
-       3,
-       "Unit tool"
+       2,
+       "Building the tool"
+      ],
+      [
+       "k2",
+       2,
+       "Explaining and training"
       ]
      ]
     ]
@@ -813,19 +803,19 @@ window.SITE = {
    "steps": [
     [
      "A short call",
-     "20 minutes. You tell me what's stuck, and I tell you honestly whether I can help."
+     "20 minutes. You tell me the problem, and I tell you honestly whether I can help solve it."
     ],
     [
      "A clear proposal",
-     "How many hours, what you'll get and when. All in writing, before we start."
+     "How many hours the project takes, what you’ll get and when. All in writing, before we start."
     ],
     [
-     "The work",
+     "Working together",
      "On your files and processes, together with the people who do the work."
     ],
     [
-     "Handover, plus something small",
-     "Everything goes to you, with an explanation of how to use it. And usually something you didn't ask for."
+     "Full handover",
+     "You get the complete product, with an explanation of how to use it, from A to Z."
     ]
    ]
   },
@@ -834,27 +824,27 @@ window.SITE = {
    "sub": "Examples I wrote to illustrate. They are fictional, with no real clients or results.",
    "labels": [
     "The problem",
-    "What we built",
-    "What stays"
+    "What we’ll build",
+    "What you keep"
    ],
    "items": [
     [
      "Profitability dashboard for an accounting firm",
      "The partners don't know which clients are actually losing them money.",
-     "We linked timesheets to invoices and built a dashboard plus one slide for the partners' meeting.",
+     "We’ll link timesheets to invoices and build a dashboard plus one slide for the partners’ meeting.",
      "A file the firm updates on its own once a month."
     ],
     [
      "Launch booklet and video for a studio",
      "They want to launch a product, with no filming budget.",
      "A booklet and a 30-second video from product photos, with subtitles.",
-     "They know how to do it again for the next launch."
+     "You’ll know how to do it again for the next launch."
     ],
     [
      "Workshop for a college's admin staff",
      "Everyone already uses AI, but there are no rules, and there's worry about student data.",
      "A 3-hour workshop on the tools the college approved, following its security policy.",
-     "One-page rules, and every participant left with tools for their own work."
+     "One-page rules, and every participant leaves with tools for their own work."
     ],
     [
      "Website for a clinic",
@@ -865,7 +855,7 @@ window.SITE = {
     [
      "CRM cleanup and a sales report",
      "The data is a mess, and nobody trusts the report.",
-     "We removed duplicates, filled in fields and built a weekly report against targets.",
+     "We’ll remove duplicates, fill in fields and build a weekly report against targets.",
      "One clean list, and a report that updates itself."
     ],
     [
@@ -876,11 +866,16 @@ window.SITE = {
     ]
    ],
    "ctaRow": "Have something similar? Tell me about it.",
-   "label": "Illustrative example"
+   "label": "Illustrative example",
+   "more": {
+    "title": "And more...",
+    "text": "These are just a few examples. Any idea you have that AI can make more efficient, we can build.",
+    "cta": "Tell me your idea"
+   }
   },
   "aboutTeaser": {
    "title": "A bit about me",
-   "text": "BA in Behavioral Sciences, MA in Organizational Consulting and Development, and AI every day since 2022.",
+   "text": "A BA in Behavioral Sciences and an MA in Organizational Consulting and Development.",
    "link": "Degrees, certificates and experience"
   },
   "faq": {
@@ -940,25 +935,25 @@ window.SITE = {
    "phone": "Phone",
    "linkedin": "LinkedIn",
    "soon": "coming soon",
-   "foot": "Organizational consulting and building with AI · Across Israel, and on Zoom"
+   "foot": "Organizational consulting and building with AI",
+   "cover": "A 20-minute call"
   },
   "about": {
    "title": "About",
    "intro": "Dor Tzoobery. Organizational consultant and AI expert.",
    "bio": [
-    "AI came into my life between the two degrees, back in 2022. Since then I've been using it, researching it, optimizing with it and building with it every day.",
     "I built Prompt Refiner on my own, a Chrome extension that improves prompts, and I build dashboards, automations and tools with Claude Code and Codex.",
-    "I take a project from start to finish, and I like to give a bit more than what we agreed on."
+    "I take a project from start to finish."
    ],
    "degreeTitle": "Education",
    "degrees": [
     [
      "MA in Organizational Consulting and Development",
-     "Institution and year to be added"
+     ""
     ],
     [
      "BA in Behavioral Sciences",
-     "Institution and year to be added"
+     ""
     ]
    ],
    "certTitle": "Certificates",
@@ -1026,7 +1021,10 @@ window.SITE = {
     "Claude Code",
     "Codex",
     "Excel",
-    "Canva"
+    "Canva",
+    "Midjourney",
+    "Runway",
+    "GitHub"
    ],
    "back": "Back to the main page"
   },
@@ -1034,7 +1032,7 @@ window.SITE = {
    "title": "Why work with me",
    "items": [
     "I save you money and time.",
-    "I build you the tool, and teach you how to use it.",
+    "I build the tool with you, and teach you to use it.",
     "My goal? That in the end, you won't need me."
    ]
   },
