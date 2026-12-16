@@ -1,6 +1,6 @@
 # Images
 
-The site currently shows plain colour panels where photos will go. No generated artwork and no images from reference sites.
+The site shows no photos for now, by choice. The wave backgrounds are drawn in code (assets/art.js).
 
 To add a photo: put the file in `img/`, then map its slot in `assets/images.js`, for example:
 

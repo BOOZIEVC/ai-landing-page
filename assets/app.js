@@ -10,7 +10,8 @@
   const SLOT={hero:['waves',11],real0:['arcs',14],p0:['bars',3],p1:['nodes',5],p2:['rings',9],reasons:['arcs',2],teaser:['blocks',4],cta:['rings',17],contact:['waves',21],portrait:['nodes',31]};
   const EXART=['bars','grid','blocks','nodes','arcs','rings'];
   function media(slot,alt){const im=IMG[slot];if(im&&im.src)return `<img src="${esc(im.src)}" alt="${esc(alt||im.alt||'')}" loading="${slot=='hero'?'eager':'lazy'}">`;
-    const s=SLOT[slot]||(slot.startsWith('ex')?[EXART[+slot.slice(2)%6],40+ +slot.slice(2)]:['waves',1]);return art(s[0],s[1])}
+    const WAVES={hero:11,contact:21,cta:17};return WAVES[slot]?art('waves',WAVES[slot]):''}
+  const bgw=seed=>`<div class="bgw" aria-hidden="true">${art('waves',seed)}</div>`;
   const link=(p,hash)=>`${p}${lang!='he'?'?lang='+lang:''}${hash||''}`;
   const home=page=='home'?'':link('index.html');
 
@@ -42,7 +43,7 @@
     const words=h.title.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
     const realCard=(it,i)=>`<article class="rc ${i==0?'big':'side'} rv" style="--d:${i*110}">
         <div class="top"><b>${esc(r.label)} · ${esc(it.who)}</b><span>${esc(it.when)}</span></div>
-        ${i==0?`<div class="fig" data-fig="${esc(it.fig)}">${esc(it.fig)} <small>${esc(it.figLabel)}</small></div><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p><div class="vis">${media('real0')}</div>`
+        ${i==0?`<div class="fig" data-fig="${esc(it.fig)}">${esc(it.fig)} <small>${esc(it.figLabel)}</small></div><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p>${bgw(14)}`
           :`<div class="fig" data-fig="${esc(it.fig)}">${esc(it.fig)}</div><div class="body"><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></div>`}
         <div class="src">${esc(r.source)}: <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.src)}</a></div></article>`;
     const max=6;
@@ -54,7 +55,7 @@
       <div class="acts rv" style="--d:760"><a class="btn light" href="#contact">${esc(h.cta)} ${AR}</a>${h.ctaNote?`<span class="note">${esc(h.ctaNote)}</span>`:''}</div>
     </div></section>
 
-    <section class="intro sec"><div class="wrap">
+    <section class="intro sec">${bgw(27)}<div class="wrap">
       <div class="rv"><span class="eyebrow">${esc(t.aboutTeaser.title)}</span><h2>${esc(t.brand)}</h2></div>
       <div class="rv" style="--d:150">${h.intro.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
     </div></section>
@@ -66,7 +67,7 @@
     </div></section>
 
     <section class="sec hours" id="hours" style="background:var(--mist)"><div class="wrap">
-      <div class="ruler rv" id="ruler"><h2>${esc(how.rulerTitle)}</h2><p class="rs">${esc(how.rulerSub)}</p>
+      <div class="ruler rv" id="ruler">${bgw(33)}<h2>${esc(how.rulerTitle)}</h2><p class="rs">${esc(how.rulerSub)}</p>
         ${how.ruler.map(row=>{let i=0;return `<div class="rrow"><span class="who">${esc(row[0])}</span><div class="bar">${row[1].map(sg=>`<span class="seg ${sg[0]}" style="--h:${sg[1]};--i:${i++}">${esc(sg[2])}</span>`).join('')}</div></div>`}).join('')}
         <div class="scale"><span></span><div class="ticks">${[0,1,2,3,4,5,6].map(n=>`<span>${n}</span>`).join('')}</div></div>
         <p class="rn">${esc(how.rulerNote)}</p></div>
@@ -110,10 +111,10 @@
 
   function aboutPage(t){const a=t.about;
     return header(t)+`<main>
-    <section class="ahero"><div class="wrap">
+    <section class="ahero">${bgw(41)}<div class="wrap">
       <div><span class="eyebrow rv" style="color:#8fb0ff">${esc(t.nav.about)}</span><h1 class="rv" style="--d:80">${esc(t.brand)}</h1>
         <p class="intro-l rv" style="--d:180">${esc(a.intro)}</p><div class="bio rv" style="--d:280">${a.bio.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>
-      <div class="portrait rv" style="--d:200">${media('portrait')}${IMG.portrait?'':`<span class="ph">${lang=='he'?'כאן תיכנס תמונה שלך':'Your photo goes here'}</span>`}</div>
+      ${IMG.portrait?`<div class="portrait rv" style="--d:200">${media('portrait')}</div>`:''}
     </div></section>
     <section class="sec"><div class="wrap"><h2 class="rv" style="margin-bottom:36px">${esc(a.degreeTitle)}</h2>
       <div class="deg">${a.degrees.map((d,i)=>`<div class="d rv" style="--d:${i*120}"><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div>`).join('')}</div></div></section>
