@@ -2,7 +2,8 @@
   const SITE=window.SITE, IMG=window.IMAGES||{};
   const page=document.body.dataset.page||'home';
   const q=new URLSearchParams(location.search);
-  let lang=q.get('lang')||localStorage.getItem('lang')||'he';
+  const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  let lang=q.get('lang')||LS.get('lang')||'he';
   if(!SITE[lang])lang='he';
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const AR='<span class="ar" aria-hidden="true">&larr;</span>';
@@ -127,8 +128,8 @@
     const onS=()=>hdr.classList.toggle('scrolled',scrollY>20);onS();addEventListener('scroll',onS,{passive:true});
     document.getElementById('burger').onclick=()=>hdr.classList.toggle('open');
     document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>hdr.classList.remove('open')));
-    document.getElementById('lang').onclick=()=>{lang=SITE[lang].other;localStorage.setItem('lang',lang);
-      const u=new URL(location.href);lang=='he'?u.searchParams.delete('lang'):u.searchParams.set('lang',lang);history.replaceState(null,'',u);render(true)};
+    document.getElementById('lang').onclick=()=>{lang=SITE[lang].other;LS.set('lang',lang);
+      const u=new URL(location.href);lang=='he'?u.searchParams.delete('lang'):u.searchParams.set('lang',lang);try{history.replaceState(null,'',u)}catch(e){}render(true)};
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
       if(e.target.querySelector('[data-fig]'))e.target.querySelectorAll('[data-fig]').forEach(count)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
     document.querySelectorAll('.rv,.step,.ruler,.split').forEach(el=>io.observe(el));
