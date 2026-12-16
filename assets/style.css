@@ -298,3 +298,27 @@ h3{font-size:clamp(21px,2vw,26px);line-height:1.25}
 .hours .ruler .seg{font-size:13px;line-height:1.25;text-align:center;padding:0 6px}
 .hours .seg{white-space:normal;min-height:46px}
 @media (max-width:640px){.hours .seg{font-size:11.5px;padding:2px 3px;min-height:52px}}
+
+/* round 10: softer type, full highlight, modern button */
+:root{--serif:"Rubik",system-ui,sans-serif;--sans:"Rubik",system-ui,sans-serif}
+body{font-weight:400;letter-spacing:0}
+h1,h2,h3,.brand{font-weight:500;letter-spacing:-.01em}
+.hero h1{font-weight:600;line-height:1.15}
+.intro p:first-child,.reasons li,.ahero .intro-l,.cover figcaption b,.ruler .rn{font-weight:400}
+.rc .fig{font-weight:600}
+.hl{background-image:linear-gradient(var(--accent),var(--accent));background-size:0% 100%;padding:.02em .22em .06em;border-radius:10px;line-height:1.45}
+.hl2{background-image:linear-gradient(#5fe0e0,#5fe0e0);color:var(--ink);border-radius:8px;padding:.12em .45em}
+.split.in .hl,.rv.in .hl{background-size:100% 100%}
+.btn{border-radius:999px;padding:12px 14px 12px 24px;gap:14px;font-weight:500;font-size:16px;letter-spacing:0;box-shadow:0 6px 20px -8px rgba(7,26,43,.45);transition:background .25s,color .25s,transform .25s var(--ease),box-shadow .25s}
+[dir=ltr] .btn{padding:12px 24px 12px 14px}
+.btn .ar{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);flex:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(47,91,234,.6)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light .ar{background:var(--accent);color:#fff}
+.btn.light:hover{background:#fff;color:var(--accent)}
+.btn.light:hover .ar{background:var(--ink)}
+.hdr .btn{padding:8px 10px 8px 18px;font-size:14.5px}
+.hdr .btn .ar{width:28px;height:28px}
+.hero .sub{max-width:none}
+.hero h1 .hl{padding:0 .18em .04em;border-radius:12px;line-height:1.32}
+.hl2{padding:.06em .4em;line-height:1.7}
