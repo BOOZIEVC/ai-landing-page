@@ -1300,3 +1300,33 @@ window.SITE.toolIcons={"ChatGPT":{"d":"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157
 window.SITE.toolMono={"Microsoft Copilot":["C","#0f6cbd"],"Midjourney":["M",null],"Runway":["R",null]};
 /* logos the owner supplied for tools missing from the open icon set */
 window.SITE.toolImgs={"Microsoft Copilot":"img/logos/copilot.png","Midjourney":"img/logos/midjourney.png","Runway":"img/logos/runway.png"};
+/* one combined section: education + every certificate (image ones open full size) */
+(function(){const extra=[["","Introduction to agent skills","Anthropic Academy","2026",""],["","Introduction to Artificial Intelligence","IBM · Coursera","2025",""]];
+window.SITE.en.about.gallery.items=window.SITE.he.about.gallery.items.map(g=>g.slice());const ex2=extra.map(g=>g.slice());
+window.SITE.he.about.gallery.items.push(...extra,["","ארבעה קורסים בניהול מוצר","IBM · SkillUp · Coursera","2025",""]);
+window.SITE.en.about.gallery.items.push(...ex2,["","Four Product Management courses","IBM · SkillUp · Coursera","2025",""]);
+window.SITE.he.about.eduTitle="השכלה ותעודות";window.SITE.en.about.eduTitle="Education & certificates";
+window.SITE.he.about.degreeLabel="תואר אקדמי";window.SITE.en.about.degreeLabel="Academic degree";
+window.SITE.he.about.gallery.title="תעודות והסמכות";window.SITE.en.about.gallery.title="Certificates";})();
+/* a short line on what each certificate covers */
+(function(){const he={
+"OpenAI Consultative Solutions Practitioner":"הסמכה של OpenAI לליווי ארגונים: לזהות איפה AI יכול לעזור, להתאים פתרון מבוסס ChatGPT ולהוביל את ההטמעה.",
+"OpenAI Foundational Knowledge":"ידע בסיסי במודלים ובמוצרים של OpenAI: איך הם עובדים, מה הם יודעים לעשות ואיך משתמשים בהם נכון ובאחריות.",
+"Paessler PRTG Sales Professional 2026":"הסמכה של Paessler על PRTG, מערכת לניטור רשתות ותשתיות IT: היכולות של המערכת ואיך מתאימים אותה לצורכי הלקוח.",
+"Generative AI: Foundation Models and Platforms":"קורס של IBM ב-Coursera על מודלי יסוד: מה הם, איך הם בנויים ואילו פלטפורמות משמשות לבניית יישומים מעליהם.",
+"Prompt Engineering for Generative AI: Build Better AI Prompts":"קורס של IBM ב-Coursera על כתיבת פרומפטים: טכניקות שעוזרות לקבל מכלי AI תשובות מדויקות ושימושיות יותר.",
+"Generative AI Essentials: From Fundamentals to Real-World Applications":"קורס של IBM ב-Coursera על יסודות ה-AI היוצר: איך הוא עובד, איפה משתמשים בו בעולם האמיתי ומה המגבלות שלו.",
+"Introduction to agent skills":"קורס של Anthropic Academy על Agent Skills: איך מלמדים את Claude משימות חוזרות של הארגון בעזרת חבילות הוראות וקבצים.",
+"Introduction to Artificial Intelligence":"קורס מבוא של IBM ב-Coursera: מה זה בינה מלאכותית, למידת מכונה ולמידה עמוקה, ואיך עסקים משתמשים בהן.",
+"ארבעה קורסים בניהול מוצר":"סדרת קורסים של IBM, דרך SkillUp ו-Coursera, בניהול מוצר: מהגדרת הצורך ועד תכנון, פיתוח והשקה."};
+const en={
+"OpenAI Consultative Solutions Practitioner":"OpenAI certification for guiding organizations: spotting where AI helps, shaping a ChatGPT-based solution and leading the rollout.",
+"OpenAI Foundational Knowledge":"Core knowledge of OpenAI's models and products: how they work, what they can do and how to use them well and responsibly.",
+"Paessler PRTG Sales Professional 2026":"Paessler certification on PRTG, a network and IT infrastructure monitoring system: what it can do and how to fit it to a client's needs.",
+"Generative AI: Foundation Models and Platforms":"IBM course on Coursera about foundation models: what they are, how they're built and which platforms are used to build on them.",
+"Prompt Engineering for Generative AI: Build Better AI Prompts":"IBM course on Coursera about prompting: techniques that get more accurate, more useful answers from AI tools.",
+"Generative AI Essentials: From Fundamentals to Real-World Applications":"IBM course on Coursera about generative AI basics: how it works, where it's used in practice and where its limits are.",
+"Introduction to agent skills":"Anthropic Academy course on Agent Skills: teaching Claude an organization's recurring tasks with packaged instructions and files.",
+"Introduction to Artificial Intelligence":"IBM introductory course on Coursera: what AI, machine learning and deep learning are, and how businesses use them.",
+"Four Product Management courses":"A series of IBM courses, via SkillUp and Coursera, on product management: from defining the need to planning, building and launch."};
+for(const[l,d]of[["he",he],["en",en]])window.SITE[l].about.gallery.items.forEach(g=>{g[5]=d[g[1]]||""});})();

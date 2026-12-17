@@ -157,13 +157,13 @@
         <p class="intro-l rv" style="--d:180">${esc(a.intro)}</p><div class="bio rv" style="--d:280">${a.bio.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>
       ${IMG.portrait?`<div class="portrait rv" style="--d:200">${media('portrait')}</div>`:''}
     </div></section>
-    <section class="sec"><div class="wrap"><h2 class="rv" style="margin-bottom:36px">${esc(a.degreeTitle)}</h2>
-      <div class="deg">${a.degrees.map((d,i)=>`<div class="d rv" style="--d:${i*120}"><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div>`).join('')}</div></div></section>
-    <section class="sec"><div class="wrap"><h2 class="rv" style="margin-bottom:36px">${esc(a.certTitle)}</h2>
-      <div class="certs">${a.certs.map((c,i)=>`<div class="cert rv" style="--d:${(i%3)*90}"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div>
+    <section class="sec edu"><div class="wrap"><h2 class="rv" style="margin-bottom:36px">${esc(a.eduTitle||a.degreeTitle)}</h2>
+      <div class="deg2">${a.degrees.map((d,i)=>`<div class="dg rv" style="--d:${i*120}"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M12 4 2 9l10 5 10-5-10-5zM6 11.2V16c0 1.3 2.7 3 6 3s6-1.7 6-3v-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><small>${esc(a.degreeLabel)}</small><h3>${esc(d[0])}</h3>${d[1]?`<p>${esc(d[1])}</p>`:''}</div></div>`).join('')}</div>
       ${a.gallery?`<h3 class="gal-title rv">${esc(a.gallery.title)}</h3><p class="gal-hint rv">${esc(a.gallery.hint)}</p>
-      <ul class="gal">${a.gallery.items.map((g,i)=>`<li class="rv" style="--d:${(i%3)*90}"><button class="gal-open" data-i="${i}" aria-label="${esc(a.gallery.open)}: ${esc(g[1])}"><img src="${esc(g[0])}" alt="${esc(a.gallery.alt+g[1])}" loading="lazy"></button>
-        <div class="gal-cap"><b dir="ltr">${esc(g[1])}</b><span>${esc(g[2])} · ${esc(g[3].split('-').reverse().join('.'))}</span>${g[4]?`<a href="${esc(g[4])}" target="_blank" rel="noopener">${esc(a.gallery.verify)} ↗</a>`:''}</div></li>`).join('')}</ul>
+      <ul class="gal">${(()=>{let k=0;return a.gallery.items.map((g,i)=>{const date=g[3].includes('-')?g[3].split('-').reverse().join('.'):g[3];
+        const top=g[0]?`<button class="gal-open" data-i="${k++}" aria-label="${esc(a.gallery.open)}: ${esc(g[1])}"><img src="${esc(g[0])}" alt="${esc(a.gallery.alt+g[1])}" loading="lazy"></button>`
+          :`<div class="gal-noimg" aria-hidden="true"><span>${esc(g[2].split(' · ')[0])}</span></div>`;
+        return `<li class="rv" style="--d:${(i%3)*90}">${top}<div class="gal-cap"><b>${esc(g[1])}</b><span>${esc(g[2])} · ${esc(date)}</span>${g[5]?`<p class="gal-desc">${esc(g[5])}</p>`:''}${g[4]?`<a href="${esc(g[4])}" target="_blank" rel="noopener">${esc(a.gallery.verify)} ↗</a>`:''}</div></li>`}).join('')})()}</ul>
       <dialog class="lb" id="lb" aria-label="${esc(a.gallery.title)}"><button class="lb-x" data-lb="x" aria-label="${esc(a.gallery.close)}">&times;</button>
         <button class="lb-nav lb-prev" data-lb="-1" aria-label="${esc(a.gallery.prev)}">&rsaquo;</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure><button class="lb-nav lb-next" data-lb="1" aria-label="${esc(a.gallery.next)}">&lsaquo;</button></dialog>`:''}</div></section>
     <section class="sec"><div class="wrap two">
@@ -200,7 +200,7 @@
   function wireTheme(){const b=document.getElementById('theme-btn');if(!b)return;
     b.onclick=()=>{const go=()=>{THEME=THEME=='dark'?'light':'dark';applyTheme();const t=SITE[lang].theme,l=THEME=='dark'?t.toLight:t.toDark;b.setAttribute('aria-pressed',THEME=='dark');b.setAttribute('aria-label',l);b.title=l};
       if(document.startViewTransition&&!STILL())document.startViewTransition(go);else go()}}
-  function wireGallery(){const lb=document.getElementById('lb');if(!lb)return;const G=SITE[lang].about.gallery.items,A=SITE[lang].about.gallery;let i=0,from=null;
+  function wireGallery(){const lb=document.getElementById('lb');if(!lb)return;const G=SITE[lang].about.gallery.items.filter(g=>g[0]),A=SITE[lang].about.gallery;let i=0,from=null;
     const show=n=>{i=(n+G.length)%G.length;const g=G[i];const im=document.getElementById('lb-img');im.src=g[0];im.alt=A.alt+g[1];document.getElementById('lb-cap').textContent=g[1]+' · '+g[2]};
     document.querySelectorAll('.gal-open').forEach(b=>b.onclick=()=>{from=b;show(+b.dataset.i);lb.showModal()});
     lb.addEventListener('click',e=>{const d=e.target.closest('[data-lb]');if(d){d.dataset.lb=='x'?lb.close():show(i+(+d.dataset.lb)*(document.dir=='rtl'?-1:1))}else if(e.target==lb)lb.close()});
