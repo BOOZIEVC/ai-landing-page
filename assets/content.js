@@ -1233,3 +1233,43 @@ window.SITE.en.advisor = {
 /* 6-hour builder */
 window.SITE.he.builder = {"mine":"התוכנית שלכם","mix":"ואפשר גם לשלב. בנו כאן את 6 השעות שלכם:","fromEx":"או לחצו על דוגמה למעלה כדי להתחיל ממנה.","copy":"התחילו מזה","sub": "בנו את 6 השעות שלכם: בחרו חלקים, שנו את האורך וגררו כדי לסדר. או התחילו מדוגמה.", "presets": "התחילו מדוגמה", "add": "הוסיפו חלק", "free": "פנויות", "of": "מתוך 6:00", "full": "6 השעות מלאות. קצרו או הסירו חלק כדי להוסיף.", "clear": "ניקוי", "plan": "התוכנית שלי ל-6 שעות", "send": "אהבתם? שלחו לי את התוכנית ונדבר.", "wa": "שליחה בוואטסאפ", "form": "מילוי הטופס", "less": "פחות זמן", "more": "יותר זמן", "remove": "הסרה", "hint": "טיפ: אפשר לגרור חלק כדי לשנות את הסדר.", "empty": "לחצו על חלק למטה כדי להתחיל", "blocks": [["סדנה לצוות", "k1", 3], ["1:1", "k2", 1.5], ["הגדרה", "k4", 1], ["בניית כלי", "k3", 2], ["הסבר והדרכה", "k2", 1], ["מסירה ותיקונים", "k4", 1]]};
 window.SITE.en.builder = {"mine":"Your plan","mix":"And you can mix them. Build your own 6 hours here:","fromEx":"Or click an example above to start from it.","copy":"Start from this","sub": "Build your own 6 hours: pick parts, change their length, and drag to reorder. Or start from an example.", "presets": "Start from an example", "add": "Add a part", "free": "free", "of": "of 6:00", "full": "All 6 hours are used. Shorten or remove a part to add another.", "clear": "Clear", "plan": "My 6-hour plan", "send": "Like it? Send me the plan and let's talk.", "wa": "Send on WhatsApp", "form": "Fill in the form", "less": "Less time", "more": "More time", "remove": "Remove", "hint": "Tip: drag a part to change the order.", "empty": "Tap a part below to start", "blocks": [["Team workshop", "k1", 3], ["1:1", "k2", 1.5], ["Definition", "k4", 1], ["Building the tool", "k3", 2], ["Explaining and training", "k2", 1], ["Delivery and revisions", "k4", 1]]};
+
+/* accessibility menu and statement */
+window.SITE.he.a11y={
+  btn:"נגישות",menu:"תפריט נגישות",close:"סגירת תפריט הנגישות",skip:"דילוג לתוכן הראשי",
+  size:"גודל טקסט",smaller:"הקטנת טקסט",bigger:"הגדלת טקסט",
+  opts:[["contrast","ניגודיות גבוהה"],["gray","גווני אפור"],["links","הדגשת קישורים"],["spacing","ריווח טקסט"],["cursor","סמן גדול"],["still","עצירת אנימציות"]],
+  reset:"איפוס הגדרות",statement:"הצהרת נגישות",footLink:"הצהרת נגישות",
+  page:{title:"הצהרת נגישות",updated:"עדכון אחרון: 17 בדצמבר 2026",
+    intro:"אני רואה חשיבות רבה במתן שירות שוויוני לכל הלקוחות והגולשים, ובשיפור השירות לאנשים עם מוגבלות. השקעתי מאמצים כדי שהאתר יהיה נוח, ברור ושמיש לכל אחד.",
+    sections:[
+      ["רמת הנגישות באתר","התאמות הנגישות באתר בוצעו בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע\"ג-2013, ולהמלצות התקן הישראלי ת\"י 5568 לנגישות תכנים באינטרנט ברמת AA, המבוסס על הנחיות WCAG 2.0 של ארגון W3C."],
+      ["מה הונגש באתר",["אפשר לנווט בכל האתר במקלדת בלבד (Tab, Shift+Tab, Enter, רווח וחיצים), עם סימון ברור של הרכיב שבפוקוס.","קישור \"דילוג לתוכן הראשי\" בתחילת כל עמוד.","מבנה כותרות היררכי, שפת עמוד מוגדרת (עברית או אנגלית) וכיווניות נכונה.","טקסט חלופי לכל התמונות בעלות משמעות, ותמונות קישוטיות מוסתרות מקוראי מסך.","טופס יצירת קשר עם תוויות לכל שדה והודעות שגיאה והצלחה שמוקראות לקוראי מסך.","ניגודיות צבעים בין הטקסט לרקע לפי דרישות התקן.","באזור \"בנו לעצמכם 6 שעות\" אפשר לסדר חלקים גם במקלדת (חיצים להזזה, Delete להסרה), ולא רק בגרירה.","האתר מתאים את עצמו למסכים בכל גודל ותומך בהגדלת תצוגה עד 200% בלי לאבד תוכן.","מי שהגדיר במכשיר \"הפחתת תנועה\" מקבל גרסה רגועה של האנימציות."]],
+      ["תפריט הנגישות","בראש כל עמוד יש כפתור \"נגישות\" שפותח תפריט עם האפשרויות: הגדלה והקטנה של הטקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, ריווח טקסט, סמן עכבר גדול ועצירת אנימציות ותנועה ברקע. ההגדרות נשמרות לביקור הבא ואפשר לאפס אותן בכל רגע."],
+      ["דפדפנים וטכנולוגיות מסייעות","האתר מותאם לגרסאות העדכניות של Chrome, Edge, Firefox ו-Safari, במחשב ובטלפון, ונבנה לעבודה עם קוראי מסך נפוצים כמו NVDA ו-VoiceOver."],
+      ["חלקים שעדיין אינם נגישים במלואם",["האיורים באתר הם של אמנים חיצוניים (Unsplash). שם האמן מופיע עליהם בכיתוב קטן, והוא נגיש גם לקוראי מסך.","כפתורי וואטסאפ ולינקדאין מובילים לאתרים חיצוניים, שהנגישות שלהם אינה באחריותי.","למרות המאמצים, ייתכן שיתגלו באתר חלקים שעדיין לא הונגשו במלואם. אם נתקלתם בבעיה, אשמח שתספרו לי ואטפל בה בהקדם."]],
+      ["הסדרי נגישות בפגישות","אם אתם צריכים התאמה כלשהי לפגישה או לסדנה, ספרו לי מראש ואדאג לה."]
+    ],
+    contactTitle:"פנייה בנושא נגישות",
+    contactText:"נתקלתם בקושי באתר, או שיש לכם הצעה לשיפור? אפשר לפנות לרכז הנגישות. כדאי לציין את העמוד, מה ניסיתם לעשות, ואיזה דפדפן או טכנולוגיה מסייעת שימשו אתכם. אחזור אליכם בהקדם.",
+    coord:"רכז הנגישות",name:"דור צוברי",phone:"טלפון",email:"אימייל",back:"חזרה לעמוד הבית"}
+};
+window.SITE.en.a11y={
+  btn:"Accessibility",menu:"Accessibility menu",close:"Close the accessibility menu",skip:"Skip to main content",
+  size:"Text size",smaller:"Smaller text",bigger:"Larger text",
+  opts:[["contrast","High contrast"],["gray","Grayscale"],["links","Highlight links"],["spacing","Text spacing"],["cursor","Large cursor"],["still","Stop animations"]],
+  reset:"Reset settings",statement:"Accessibility statement",footLink:"Accessibility statement",
+  page:{title:"Accessibility statement",updated:"Last updated: December 17, 2026",
+    intro:"Giving every client and visitor an equal service matters to me, including people with disabilities. I have worked to make this site comfortable, clear and usable for everyone.",
+    sections:[
+      ["Accessibility level","The site's accessibility adjustments were made in line with Israel's Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and the recommendations of Israeli Standard IS 5568 for web content at level AA, which is based on the W3C's WCAG 2.0 guidelines."],
+      ["What has been made accessible",["The whole site can be used with a keyboard alone (Tab, Shift+Tab, Enter, Space and the arrow keys), with a clear focus outline.","A \"Skip to main content\" link at the top of every page.","A logical heading structure, a declared page language (Hebrew or English) and correct text direction.","Text alternatives for every meaningful image; decorative images are hidden from screen readers.","A contact form with a label on every field, and error and success messages that screen readers announce.","Colour contrast between text and background that meets the standard.","In \"Build your own 6 hours\" parts can be arranged with the keyboard (arrow keys to move, Delete to remove), not only by dragging.","The layout adapts to any screen size and supports zoom up to 200% without losing content.","Visitors who set \"reduce motion\" on their device get a calm version of the animations."]],
+      ["The accessibility menu","Every page has an \"Accessibility\" button at the top. It opens a menu with: larger and smaller text, high contrast, grayscale, highlighted links, text spacing, a large cursor, and stopping animations and background motion. Settings are kept for your next visit and can be reset at any time."],
+      ["Browsers and assistive technology","The site is built for current versions of Chrome, Edge, Firefox and Safari, on computers and phones, and to work with common screen readers such as NVDA and VoiceOver."],
+      ["Parts that are not yet fully accessible",["The illustrations are by outside artists (Unsplash). The artist's name appears on them in small text, which screen readers can also read.","The WhatsApp and LinkedIn buttons lead to outside sites, whose accessibility I am not responsible for.","Despite these efforts, some parts of the site may not yet be fully accessible. If you run into a problem, please let me know and I will fix it as soon as I can."]],
+      ["Accessibility at meetings","If you need any adjustment for a meeting or workshop, tell me in advance and I will arrange it."]
+    ],
+    contactTitle:"Contact about accessibility",
+    contactText:"Had trouble using the site, or have a suggestion? Contact the accessibility coordinator. Please mention the page, what you were trying to do, and the browser or assistive technology you used. I will reply as soon as I can.",
+    coord:"Accessibility coordinator",name:"Dor Tzoobery",phone:"Phone",email:"Email",back:"Back to the home page"}
+};
