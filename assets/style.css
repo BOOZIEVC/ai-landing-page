@@ -780,3 +780,96 @@ html.a11y-still .img img,html.a11y-still .cover>img{translate:none!important}
 .a11y-contact dt{font-weight:600;min-width:120px}
 .a11y-contact a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .fg label em{opacity:1;color:#56687a}
+
+/* ===== contact buttons: same outline style, glow on hover ===== */
+.contact .cbtns .btn{transition:background .25s,color .25s,box-shadow .3s,transform .25s var(--ease)}
+.contact .cbtns .btn:hover,.contact .cbtns .btn:focus-visible{background:rgba(255,255,255,.9);color:var(--ink);transform:translateY(-2px);
+  box-shadow:inset 0 0 0 1.5px #5fe0e0,0 0 0 4px rgba(95,224,224,.22),0 10px 30px -6px rgba(95,224,224,.75)}
+
+/* ===== theme switch button ===== */
+.theme-btn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .4s var(--ease)}
+.theme-btn:hover{background:var(--mist);transform:rotate(-20deg)}
+.theme-btn .i-sun{display:none}
+html.theme-dark .theme-btn .i-sun{display:block}html.theme-dark .theme-btn .i-moon{display:none}
+@media (max-width:900px){.theme-btn{width:34px;height:34px}}
+
+/* ===== light mode: the 6-hour panel and the dark cards become light too ===== */
+html:not(.theme-dark) .ruler{background:rgba(255,255,255,.8);color:var(--sub);box-shadow:0 0 0 1px var(--line),0 40px 80px -50px rgba(7,26,43,.4);backdrop-filter:blur(8px)}
+html:not(.theme-dark) .ruler>.bgw,html:not(.theme-dark) .rc.big>.bgw{display:none}
+html:not(.theme-dark) :is(.hours .ruler h2,.ruler h3,.rrow .who,.ruler .rn,.hgrid b,.mclock b,.b-send p,.trk-wrap .who){color:var(--ink)}
+html:not(.theme-dark) :is(.ruler .rs,.hgrid span,.clock small,.presets>span,.palette>span,.mclock,.b-hint,.slot,.pre.clr){color:#56687a}
+html:not(.theme-dark) .clock b,html:not(.theme-dark) .rrow.mine .who,html:not(.theme-dark) .ex-row .who em,html:not(.theme-dark) .ruler.full .mclock b{color:#00797a}
+html:not(.theme-dark) .ruler.full .clock b{color:var(--ink)}
+html:not(.theme-dark) .rrow{border-top-color:rgba(7,26,43,.08)}
+html:not(.theme-dark) .hgrid{border-bottom-color:rgba(7,26,43,.12)}
+html:not(.theme-dark) .brace{border-color:#00a3a3}
+html:not(.theme-dark) .brace span{background:#fbfcfe;color:#00797a}
+html:not(.theme-dark) :is(.seg.k3,.blk.k3,.pal.k3){background:#e3e9f6}
+html:not(.theme-dark) .pal.k3,html:not(.theme-dark) .pal.k4{box-shadow:inset 0 0 0 1px rgba(7,26,43,.1)}
+html:not(.theme-dark) .pre{color:var(--ink);background:#fff;border-color:#c9d3dd}
+html:not(.theme-dark) .pre.clr{background:transparent}
+html:not(.theme-dark) .slot{border-color:rgba(7,26,43,.22)}
+html:not(.theme-dark) .ex-row:hover,html:not(.theme-dark) .ex-row:focus-visible{background:rgba(7,26,43,.04)}
+html:not(.theme-dark) .mine-head{border-top-color:rgba(7,26,43,.16)}
+html:not(.theme-dark) .blk:hover,html:not(.theme-dark) .blk:focus-visible{box-shadow:0 14px 26px -12px rgba(7,26,43,.45),0 0 0 2px var(--accent)}
+html:not(.theme-dark) .blk.tgt{box-shadow:0 0 0 3px var(--accent)}
+html:not(.theme-dark) .b-send{background:rgba(95,224,224,.12);box-shadow:inset 0 0 0 1px rgba(0,163,163,.3)}
+html:not(.theme-dark) .b-send .btn.light{background:var(--ink);color:#fff}
+html:not(.theme-dark) .b-send .btn.light .ar{background:var(--accent);color:#fff}
+html:not(.theme-dark) .b-send .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(7,26,43,.35)}
+html:not(.theme-dark) .b-send .btn.ghost:hover{background:var(--ink);color:#fff}
+html:not(.theme-dark) .ruler.in .hgrid b{animation-name:tickL}
+@keyframes tickL{0%{color:var(--ink);transform:none}35%{color:#00a3a3;transform:scale(1.45)}100%{color:#00797a;transform:none}}
+html:not(.theme-dark) :is(.hours .bar,.track)::after{filter:invert(1);opacity:.55}
+html:not(.theme-dark) .rc.big{background:rgba(255,255,255,.85);color:var(--sub);box-shadow:0 0 0 1px var(--line)}
+html:not(.theme-dark) :is(.rc.big h3,.rc.big .fig){color:var(--ink)}
+html:not(.theme-dark) :is(.rc.big .top,.rc.big .fig small,.rc.big p,.rc.big .src){color:#56687a}
+html:not(.theme-dark) .rc.big .top b{color:#00797a}
+html:not(.theme-dark) .rc.big .src{border-color:var(--line)}
+html:not(.theme-dark) .rc.big .src a{color:var(--accent)}
+html:not(.theme-dark) .ex.more{background:rgba(255,255,255,.85);border-color:var(--line);color:var(--sub)}
+html:not(.theme-dark) .ex.more h3{color:var(--ink)}
+html:not(.theme-dark) .ex.more .tag{color:#56687a}
+html:not(.theme-dark) .ex.more .lnk{color:var(--accent)}
+
+/* ===== dark mode: the whole page on the navy background ===== */
+html.theme-dark{--page:#071a2b;--text:#dbe5ee;--muted:#a9bbcd;--sub:#b3c3d3;--line:rgba(255,255,255,.14);--mist:rgba(255,255,255,.06);--paper:#0b2034;color-scheme:dark}
+html.theme-dark :is(h1,h2,h3,h4){color:#fff}
+html.theme-dark .hdr{background:rgba(7,26,43,.82)}
+html.theme-dark .hdr.scrolled{box-shadow:0 6px 24px -14px rgba(0,0,0,.7)}
+html.theme-dark :is(.brand,.lang,.a11y-btn,.theme-btn,.nav a){color:#fff}
+html.theme-dark .burger span{background:#fff}
+html.theme-dark .hdr.open .nav{background:#0b2034}
+html.theme-dark .btn:not(.light):not(.ghost){background:var(--accent)}
+html.theme-dark .btn:not(.light):not(.ghost):hover{background:#fff;color:var(--ink)}
+html.theme-dark :is(.eyebrow,.hero .eyebrow,.intro .eyebrow,.ahero .eyebrow){color:#8fb0ff}
+html.theme-dark :is(.lnk,.a11y-page a,.a11y-contact a,.real .src a){color:#8fb0ff}
+html.theme-dark .typed b{color:#5fe0e0}html.theme-dark .typed .caret{background:#5fe0e0}
+html.theme-dark .hero .glow{background:radial-gradient(520px circle at var(--gx,50%) var(--gy,50%),rgba(95,224,224,.2),rgba(47,91,234,.12) 40%,transparent 70%)}
+html.theme-dark :is(.hero .btn.light,.contact .btn.light){background:#fff;color:var(--ink)}
+html.theme-dark :is(.hero .btn.light,.contact .btn.light):hover{background:#fff;color:var(--accent)}
+html.theme-dark :is(.intro h2,.intro p:first-child,.ahero h1,.ahero .intro-l,.contact h2,.cform h3,.reasons li,.qa summary,.cert b,.fmt h4,.rc .fig,.ex dt,.a11y-page h1){color:#fff}
+html.theme-dark .a11y-page :is(p,li){color:#dbe5ee}
+html.theme-dark :is(.card,.rc,.ex,.teaser,.wink,.cert,.qa,.a11y-contact,.ex.more){background:rgba(11,32,52,.72)!important;border-color:var(--line);color:var(--text);backdrop-filter:blur(8px)}
+html.theme-dark .rc.big{background:rgba(7,26,43,.9)!important}
+html.theme-dark :is(.strip-nav button,.tags span){background:rgba(255,255,255,.06);color:#fff;border-color:var(--line)}
+html.theme-dark .strip-nav button:hover{background:#fff;color:var(--ink)}
+html.theme-dark .contact .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);background:transparent}
+html.theme-dark .contact .cbtns .btn:hover{background:rgba(95,224,224,.12);color:#fff}
+html.theme-dark .cform{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+html.theme-dark .fg label{color:#b3c3d3}
+html.theme-dark .fg label em{color:#a9bbcd}
+html.theme-dark .fg input,html.theme-dark .fg textarea{color:#fff;background:rgba(4,16,28,.5);border-color:rgba(255,255,255,.22)}
+html.theme-dark .fg input:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 100px #0e2236 inset}
+html.theme-dark .fopt{color:#fff;border-color:rgba(255,255,255,.35)}
+html.theme-dark .fopt:hover{background:#fff;color:var(--ink)}
+html.theme-dark .ftr a{color:#fff}
+html.theme-dark :is(.a11y-panel,.adv-teaser,.toast){--mist:#f3f5f7;--line:#dde3e8;--text:#1b2733;color:var(--ink)}
+html.theme-dark .a11y-panel h2{color:var(--ink)}
+html.theme-dark .a11y-panel .a11y-foot a{color:var(--accent)}
+html.theme-dark .brace span{background:#0b2034}
+.ci{display:inline-grid;place-items:center;width:24px;height:24px;flex:none;transition:transform .35s var(--ease)}
+.ci svg{display:block}
+.contact .cbtns .btn:hover .ci{transform:scale(1.18) rotate(-8deg)}
+.contact .cbtns .btn{gap:9px}
+.pal small{opacity:.9}

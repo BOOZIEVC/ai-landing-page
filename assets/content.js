@@ -1273,3 +1273,9 @@ window.SITE.en.a11y={
     contactText:"Had trouble using the site, or have a suggestion? Contact the accessibility coordinator. Please mention the page, what you were trying to do, and the browser or assistive technology you used. I will reply as soon as I can.",
     coord:"Accessibility coordinator",name:"Dor Tzoobery",phone:"Phone",email:"Email",back:"Back to the home page"}
 };
+
+/* theme switch + email button label */
+window.SITE.he.theme={toDark:"מעבר למצב כהה",toLight:"מעבר למצב בהיר"};
+window.SITE.en.theme={toDark:"Switch to dark mode",toLight:"Switch to light mode"};
+window.SITE.he.contact.emailBtn="אימייל";
+window.SITE.en.contact.emailBtn="Email";

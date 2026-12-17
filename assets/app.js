@@ -11,6 +11,8 @@
   function applyA11y(){const h=document.documentElement;A11Y_OPTS.forEach(k=>h.classList.toggle('a11y-'+k,!!A11Y[k]));
     const z=[1,1.12,1.25,1.4][A11Y.size|0]||1;h.style.setProperty('--a11y-zoom',z);h.classList.toggle('a11y-zoomed',z>1);LS.set('a11y',JSON.stringify(A11Y))}
   applyA11y();
+  let THEME=LS.get('theme')=='dark'?'dark':'light';
+  const applyTheme=()=>{document.documentElement.classList.toggle('theme-dark',THEME=='dark');LS.set('theme',THEME)};applyTheme();
   const STILL=()=>!!A11Y.still||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const AR='<span class="ar" aria-hidden="true">&larr;</span>';
   const SLOT={hero:['waves',11],real0:['arcs',14],p0:['bars',3],p1:['nodes',5],p2:['rings',9],reasons:['arcs',2],teaser:['blocks',4],cta:['rings',17],contact:['waves',21],portrait:['nodes',31]};
@@ -32,6 +34,7 @@
         <a href="${link('about.html')}" class="${page=='about'?'on':''}">${esc(n.about)}</a>
       </nav>
       <button class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="${esc(A.menu)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5l8 1.6 8-1.6M12 10.1v4.6l-3.4 6.8M12 14.7l3.4 6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(A.btn)}</span></button>
+      <button class="theme-btn" id="theme-btn" aria-pressed="${THEME=='dark'}" aria-label="${esc(THEME=='dark'?t.theme.toLight:t.theme.toDark)}" title="${esc(THEME=='dark'?t.theme.toLight:t.theme.toDark)}"><svg class="i-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <button class="lang" id="lang" lang="${t.other}">${esc(t.otherLabel)}</button>
       <a class="btn hide-m" href="${home}#contact">${esc(n.cta)} ${AR}</a>
       <button class="burger" id="burger" aria-label="menu"><span></span><span></span></button>
@@ -50,7 +53,7 @@
     return `<section class="contact sec" id="contact"><div class="wrap cwrap"><div>
       <h2 class="rv">${esc(c.title)}</h2><p class="lead rv" style="--d:120">${esc(c.lead)}</p>
       <div class="cbtns rv" style="--d:220">
-        ${b('mailto:'+C.email,esc(C.email),'light')}${b(wa,esc(c.whatsapp),'ghost')}${b(ph?'tel:+972'+ph.replace(/^0/,''):'',`${esc(c.phone)} <span class="num" dir="ltr">${esc(C.phone)}</span>`,'ghost',' id="telbtn"')}${b(C.linkedin,esc(c.linkedin),'ghost')}
+        ${b('mailto:'+C.email,'<i class="ci mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="#2f5bea"/><path d="M4 7l8 6 8-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'+esc(c.emailBtn||C.email),'ghost')}${b(wa,'<i class="ci wa" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M12 2.2a9.8 9.8 0 0 0-8.5 14.7L2.2 21.8l5-1.3A9.8 9.8 0 1 0 12 2.2z" fill="#25d366"/><path d="M9.1 7.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.3 3.6 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4l-2.1-1c-.3-.1-.5-.2-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2z" fill="#fff"/></svg></i>'+esc(c.whatsapp),'ghost')}${b(ph?'tel:+972'+ph.replace(/^0/,''):'',`<i class="ci ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><rect x="2" y="2" width="20" height="20" rx="6" fill="#00a3a3"/><path d="M9.2 6.5l1.3 2.6c.2.4.1.8-.2 1.1l-1 .9a8.4 8.4 0 0 0 3.6 3.6l.9-1c.3-.3.7-.4 1.1-.2l2.6 1.3c.4.2.6.7.5 1.1l-.4 1.4c-.2.6-.7 1-1.4 1A11.2 11.2 0 0 1 6.2 8.3c0-.7.4-1.2 1-1.4l1.4-.4c.4-.1.9.1 1.1.5z" fill="#fff"/></svg></i>${esc(c.phone)} <span class="num" dir="ltr">${esc(C.phone)}</span>`,'ghost',' id="telbtn"')}${b(C.linkedin,'<i class="ci li" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0a66c2"/><circle cx="7.4" cy="7.6" r="1.6" fill="#fff"/><path d="M6 10.2h2.8V18H6zM10.6 10.2h2.7v1.1c.4-.7 1.3-1.3 2.6-1.3 2.4 0 2.9 1.6 2.9 3.6V18H16v-3.9c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2V18h-2.6z" fill="#fff"/></svg></i>'+esc(c.linkedin),'ghost')}
       </div>
       <form class="cform rv" id="cform" style="--d:300" novalidate>
         <h3>${esc(c.form.title)}</h3>
@@ -185,7 +188,10 @@
     document.getElementById('a11y-reset').onclick=()=>{Object.keys(A11Y).forEach(k=>delete A11Y[k]);applyA11y();
       pn.querySelectorAll('.a11y-opt').forEach(b=>b.setAttribute('aria-pressed','false'));document.getElementById('a11y-sz').textContent='100%';typed()}}
 
-  function wire(){wireA11y();
+  function wireTheme(){const b=document.getElementById('theme-btn');if(!b)return;
+    b.onclick=()=>{const go=()=>{THEME=THEME=='dark'?'light':'dark';applyTheme();const t=SITE[lang].theme,l=THEME=='dark'?t.toLight:t.toDark;b.setAttribute('aria-pressed',THEME=='dark');b.setAttribute('aria-label',l);b.title=l};
+      if(document.startViewTransition&&!STILL())document.startViewTransition(go);else go()}}
+  function wire(){wireA11y();wireTheme();
     const hdr=document.getElementById('hdr');
     const onS=()=>hdr.classList.toggle('scrolled',scrollY>20);onS();addEventListener('scroll',onS,{passive:true});
     document.getElementById('burger').onclick=()=>hdr.classList.toggle('open');
