@@ -165,7 +165,7 @@
     <section class="sec"><div class="wrap two">
       <div class="rv"><h2>${esc(a.expTitle)}</h2>${a.exp.map(e=>`<div class="cert" style="border-top:1px solid var(--line)"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join('')}</div>
       <div class="rv" style="--d:120"><h2>${esc(a.specTitle)}</h2><div class="tags">${a.spec.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
-        <h2 style="margin-top:48px">${esc(a.toolsTitle)}</h2><div class="tags">${a.tools.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>
+        <h2 style="margin-top:48px">${esc(a.toolsTitle)}</h2><div class="tags tools">${a.tools.map(s=>{const u=(SITE.toolLinks||{})[s];return u?`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(s)} (${esc(a.newTab)})" dir="ltr">${esc(s)}<i aria-hidden="true">↗</i></a>`:`<span>${esc(s)}</span>`}).join('')}</div></div>
     </div><div class="wrap" style="margin-top:56px"><a class="lnk" href="${link('index.html')}">${esc(a.back)} ${AR}</a></div></section>
     </main>`+contact(t)}
 

@@ -1290,3 +1290,7 @@ window.SITE.en.contact.emailBtn="Email";
   ["img/certs/ibm-genai-essentials.jpg","Generative AI Essentials: From Fundamentals to Real-World Applications","IBM · Coursera","2025-11","https://coursera.org/verify/NO9ME8ZINL64"]];
 window.SITE.he.about.gallery={title:"התעודות עצמן",hint:"לחצו על תעודה כדי לראות אותה בגדול.",open:"הצגת התעודה בגדול",close:"סגירה",prev:"התעודה הקודמת",next:"התעודה הבאה",verify:"אימות התעודה",alt:"תעודה: ",items};
 window.SITE.en.about.gallery={title:"The certificates",hint:"Click a certificate to see it full size.",open:"View the certificate full size",close:"Close",prev:"Previous certificate",next:"Next certificate",verify:"Verify certificate",alt:"Certificate: ",items};})();
+
+/* official sites for the tools list */
+window.SITE.toolLinks={"ChatGPT":"https://chatgpt.com","Claude":"https://claude.ai","Gemini":"https://gemini.google.com","Microsoft Copilot":"https://copilot.microsoft.com","Claude Code":"https://claude.com/claude-code","Codex":"https://openai.com/codex/","Excel":"https://www.microsoft.com/microsoft-365/excel","Canva":"https://www.canva.com","Midjourney":"https://www.midjourney.com","Runway":"https://runwayml.com","GitHub":"https://github.com"};
+window.SITE.he.about.newTab="נפתח בלשונית חדשה";window.SITE.en.about.newTab="opens in a new tab";

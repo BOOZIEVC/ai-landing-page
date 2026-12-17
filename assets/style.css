@@ -956,3 +956,13 @@ html.theme-dark .gal-cap a{color:#8fb0ff}
 .lb-nav{position:absolute;top:calc(50% - 40px);z-index:2;box-shadow:0 6px 20px -6px rgba(0,0,0,.5)}
 .lb-prev{inset-inline-start:12px}.lb-next{inset-inline-end:12px}
 @media (max-width:640px){.lb-nav{top:auto;bottom:-58px}.lb-prev{inset-inline-start:calc(50% - 56px)}.lb-next{inset-inline-end:calc(50% - 56px)}}
+
+/* tools: links to the official sites */
+.tags.tools a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--ink);background:rgba(255,255,255,.62);transition:background .2s,color .2s,border-color .2s,transform .25s var(--ease),box-shadow .3s}
+.tags.tools a i{font-style:normal;font-size:13px;color:var(--accent);transition:transform .25s var(--ease)}
+.tags.tools a:hover,.tags.tools a:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(95,224,224,.8)}
+.tags.tools a:hover i,.tags.tools a:focus-visible i{color:#5fe0e0;transform:translate(2px,-2px)}
+html.theme-dark .tags.tools a{background:rgba(255,255,255,.06);color:#fff}
+html.theme-dark .tags.tools a i{color:#8fb0ff}
+html.theme-dark .tags.tools a:hover{background:#fff;color:var(--ink);border-color:#fff}
+html.theme-dark .tags.tools a:hover i{color:var(--accent)}
