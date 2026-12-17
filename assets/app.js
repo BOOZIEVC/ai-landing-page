@@ -146,6 +146,9 @@
     </div></section>
     </main>`+contact(t)}
 
+  function toolLogo(n){const I=(SITE.toolIcons||{})[n],M=(SITE.toolMono||{})[n];
+    if(I)return `<svg class="tl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="${I.d}" fill="${I.c||'currentColor'}"/></svg>`;
+    if(M)return `<span class="tl mono" aria-hidden="true"${M[1]?` style="background:${M[1]};color:#fff"`:''}>${esc(M[0])}</span>`;return ''}
   function aboutPage(t){const a=t.about;
     return header(t)+`<main id="main" tabindex="-1">
     <section class="ahero"><div class="wrap">
@@ -165,7 +168,7 @@
     <section class="sec"><div class="wrap two">
       <div class="rv"><h2>${esc(a.expTitle)}</h2>${a.exp.map(e=>`<div class="cert" style="border-top:1px solid var(--line)"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join('')}</div>
       <div class="rv" style="--d:120"><h2>${esc(a.specTitle)}</h2><div class="tags">${a.spec.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
-        <h2 style="margin-top:48px">${esc(a.toolsTitle)}</h2><div class="tags tools">${a.tools.map(s=>{const u=(SITE.toolLinks||{})[s];return u?`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(s)} (${esc(a.newTab)})" dir="ltr">${esc(s)}<i aria-hidden="true">↗</i></a>`:`<span>${esc(s)}</span>`}).join('')}</div></div>
+        <h2 style="margin-top:48px">${esc(a.toolsTitle)}</h2><div class="tags tools">${a.tools.map(s=>{const u=(SITE.toolLinks||{})[s];return u?`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(s)} (${esc(a.newTab)})" dir="ltr">${toolLogo(s)}${esc(s)}<i aria-hidden="true">↗</i></a>`:`<span>${esc(s)}</span>`}).join('')}</div></div>
     </div><div class="wrap" style="margin-top:56px"><a class="lnk" href="${link('index.html')}">${esc(a.back)} ${AR}</a></div></section>
     </main>`+contact(t)}
 

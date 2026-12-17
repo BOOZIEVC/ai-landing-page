@@ -966,3 +966,9 @@ html.theme-dark .tags.tools a{background:rgba(255,255,255,.06);color:#fff}
 html.theme-dark .tags.tools a i{color:#8fb0ff}
 html.theme-dark .tags.tools a:hover{background:#fff;color:var(--ink);border-color:#fff}
 html.theme-dark .tags.tools a:hover i{color:var(--accent)}
+.tags.tools .tl{flex:none;display:block;transition:transform .3s var(--ease)}
+.tags.tools .tl.mono{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:700;line-height:1;background:var(--ink);color:#fff}
+html.theme-dark .tags.tools .tl.mono:not([style]){background:#fff;color:var(--ink)}
+.tags.tools a:hover .tl{transform:scale(1.15) rotate(-6deg)}
+.tags.tools a:hover .tl path[fill="currentColor"]{fill:currentColor}
+.tags.tools span.tl.mono{padding:0;border:0;width:18px;height:18px;font-size:11px}.tags.tools span.tl.mono:hover{background:inherit}
