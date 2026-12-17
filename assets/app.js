@@ -29,9 +29,9 @@
     <header class="hdr" id="hdr"><div class="wrap">
       <a class="brand" href="${link('index.html')}">${esc(t.brand)}</a>
       <nav class="nav" id="nav">
+        <a href="${link('about.html')}" class="nav-about ${page=='about'?'on':''}"${page=='about'?' aria-current="page"':''}>${esc(n.about)}</a>
         <a href="${home}#work">${esc(n.work)}</a><a href="${home}#real">${esc(n.real)}</a>
         <a href="${home}#how">${esc(n.how)}</a><a href="${home}#faq">${esc(n.faq)}</a>
-        <a href="${link('about.html')}" class="${page=='about'?'on':''}">${esc(n.about)}</a>
       </nav>
       <button class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="${esc(A.menu)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 8.5l8 1.6 8-1.6M12 10.1v4.6l-3.4 6.8M12 14.7l3.4 6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(A.btn)}</span></button>
       <button class="theme-btn" id="theme-btn" aria-pressed="${THEME=='dark'}" aria-label="${esc(THEME=='dark'?t.theme.toLight:t.theme.toDark)}" title="${esc(THEME=='dark'?t.theme.toLight:t.theme.toDark)}"><svg class="i-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>

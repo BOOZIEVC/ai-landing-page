@@ -1000,3 +1000,8 @@ html.theme-dark .gal-desc{color:#c9d6e3}
 .dg-org{display:block;margin-top:4px;font-size:15px;font-weight:500;color:var(--ink);opacity:.8}
 html.theme-dark .dg-org{color:#fff}
 .dg p{font-size:15px;line-height:1.6}
+
+/* "about" first and a little larger */
+.nav a.nav-about{font-size:17px;font-weight:600;color:var(--accent)}
+html.theme-dark .nav a.nav-about{color:#8fb0ff}
+@media (max-width:1020px){.hdr.open .nav a.nav-about{font-size:20px}}
