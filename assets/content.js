@@ -1330,3 +1330,6 @@ const en={
 "Introduction to Artificial Intelligence":"IBM introductory course on Coursera: what AI, machine learning and deep learning are, and how businesses use them.",
 "Four Product Management courses":"A series of IBM courses, via SkillUp and Coursera, on product management: from defining the need to planning, building and launch."};
 for(const[l,d]of[["he",he],["en",en]])window.SITE[l].about.gallery.items.forEach(g=>{g[5]=d[g[1]]||""});})();
+/* where each degree is from, with a short line on what it covers */
+window.SITE.he.about.degrees=[["תואר שני בייעוץ ופיתוח ארגוני","מכללת עמק יזרעאל","ליווי ארגונים בתהליכי שינוי: אבחון ארגוני, עבודה עם צוותים והנהלות ופיתוח מנהלים."],["תואר ראשון במדעי ההתנהגות","מכללת עמק יזרעאל","שילוב של פסיכולוגיה, סוציולוגיה ואנתרופולוגיה: איך אנשים חושבים, מתנהגים ועובדים יחד."]];
+window.SITE.en.about.degrees=[["M.A. in Organizational Consulting and Development","Max Stern Yezreel Valley College","Guiding organizations through change: organizational diagnosis, working with teams and management, and leadership development."],["B.A. in Behavioral Sciences","Max Stern Yezreel Valley College","Psychology, sociology and anthropology combined: how people think, behave and work together."]];
