@@ -32,7 +32,7 @@
   function contact(t){const c=t.contact,C=SITE.contact;const ph=(C.phone||'').replace(/\D/g,'');
     const wa=ph?`https://wa.me/${ph.replace(/^0/,'972')}`:'';
     const b=(href,label,cls,extra='')=>href?`<a class="btn ${cls}" href="${esc(href)}" ${href.startsWith('http')||href.startsWith('tel:')?'target="_blank" rel="noopener"':''}${extra}>${label}</a>`:`<span class="btn ghost soon">${esc(label)} <em>· ${esc(c.soon)}</em></span>`;
-    return `<section class="contact sec" id="contact"><div class="art">${media('contact')}</div><div class="wrap cwrap"><div>
+    return `<section class="contact sec curtain" id="contact"><div class="art">${media('contact')}</div><div class="wrap cwrap"><div>
       <h2 class="rv">${esc(c.title)}</h2><p class="lead rv" style="--d:120">${esc(c.lead)}</p>
       <div class="cbtns rv" style="--d:220">
         ${b('mailto:'+C.email,esc(C.email),'light')}${b(wa,esc(c.whatsapp),'ghost')}${b(ph?'tel:+972'+ph.replace(/^0/,''):'',`${esc(c.phone)} <span class="num" dir="ltr">${esc(C.phone)}</span>`,'ghost',' id="telbtn"')}${b(C.linkedin,esc(c.linkedin),'ghost')}
@@ -61,14 +61,14 @@
         <div class="src">${esc(r.source)}: <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.src)}</a></div></article>`;
     const max=6;
     return header(t)+`<main>
-    <section class="hero"><div class="media">${media('hero')}</div><div class="wrap">
+    <section class="hero" id="hero"><div class="glow" aria-hidden="true"></div><div class="media">${media('hero')}</div><div class="wrap">
       ${h.kicker?`<div class="eyebrow rv">${esc(h.kicker)}</div>`:''}
       <h1 class="split" id="h1"><span class="hl">${words}</span></h1>
-      <p class="sub rv" style="--d:500"><span class="hl hl2">${esc(h.sub)}</span></p><p class="line rv" style="--d:620">${esc(h.line)}</p>
+      <p class="sub rv" style="--d:500"><span class="hl hl2">${esc(h.sub)}</span></p><p class="line rv" style="--d:620">${esc(h.line)}</p>${h.typed?`<p class="typed rv" style="--d:700"><span>${esc(h.typedLead)}</span> <b id="typed" data-words="${esc(JSON.stringify(h.typed))}"></b><i class="caret" aria-hidden="true"></i></p>`:''}
       <div class="acts rv" style="--d:760"><a class="btn light" href="#contact">${esc(h.cta)} ${AR}</a>${h.ctaNote?`<span class="note">${esc(h.ctaNote)}</span>`:''}</div>
     </div></section>
 
-    <section class="intro sec">${bgw(27)}<div class="wrap">
+    <section class="intro sec curtain">${bgw(27)}<div class="wrap">
       <div class="rv"><span class="eyebrow">${esc(t.aboutTeaser.title)}</span><h2>${esc(t.brand)}</h2></div>
       <div class="rv" style="--d:150">${h.intro.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
     </div></section>
@@ -79,11 +79,11 @@
         <span class="eyebrow">0${i+1}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></article>`).join('')}</div>
     </div></section>
 
-    <section class="sec hours" id="hours" style="background:var(--mist)"><div class="wrap">
+    <section class="sec hours curtain" id="hours" style="background:var(--mist)"><div class="wrap">
       <div class="ruler rv" id="ruler">${bgw(33)}<h2>${esc(how.rulerTitle)}</h2><p class="rs">${esc(how.rulerSub)}</p>
         ${(()=>{const he=lang=='he',dur=h=>he?({1:'שעה',1.5:'שעה וחצי',2:'שעתיים'}[h]||h+' שעות'):(h==1?'1 hour':h+' hours');
-          return `<div class="hrs"><span></span><div class="hgrid">${[1,2,3,4,5,6].map(n=>`<span><b>${n}</b>${he?'שעה':'hour'}</span>`).join('')}</div></div>`+
-          how.ruler.map(row=>{let i=0;return `<div class="rrow"><span class="who">${esc(row[0])}</span><div class="bar">${row[1].map(sg=>`<span class="seg ${sg[0]}" style="grid-column:span ${Math.round(sg[1]*2)};--i:${i++}"><b>${esc(sg[2])}</b><small>${esc(dur(sg[1]))}</small></span>`).join('')}</div></div>`}).join('')+
+          return `<div class="hrs"><span class="clock" aria-hidden="true"><b id="clock">0:00</b><small>${he?'שעות':'hours'}</small></span><div class="hgrid">${[1,2,3,4,5,6].map(n=>`<span style="--n:${n}"><b>${n}</b>${he?'שעה':'hour'}</span>`).join('')}</div></div>`+
+          how.ruler.map(row=>{let i=0,at=0;return `<div class="rrow"><span class="who">${esc(row[0])}</span><div class="bar">${row[1].map(sg=>`<span class="seg ${sg[0]}" style="grid-column:span ${Math.round(sg[1]*2)};--i:${i++};--at:${(at+=sg[1])-sg[1]};--len:${sg[1]}"><b>${esc(sg[2])}</b><small>${esc(dur(sg[1]))}</small></span>`).join('')}</div></div>`}).join('')+
           `<div class="total"><span></span><div class="brace"><span>${he?'סה״כ 6 שעות':'6 hours in total'}</span></div></div>`})()}
         <p class="rn">${esc(how.rulerNote)}</p></div>
     </div></section>
@@ -97,7 +97,7 @@
       </div></article>`).join('')}<article class="ex more"><div class="in"><span class="tag">${esc(cs.label)}</span><h3>${esc(cs.more.title)}</h3><p>${esc(cs.more.text)}</p><a class="lnk" href="#contact">${esc(cs.more.cta)} ${AR}</a></div></article></div>
     </div></section>
 
-    <section class="real sec" id="real"><div class="wrap">
+    <section class="real sec curtain" id="real"><div class="wrap">
       <div class="sec-head"><div><h2 class="rv">${esc(r.title)}</h2><p class="lead rv" style="--d:100">${esc(r.sub)}</p></div></div>
       <div class="real-grid">${r.items.map(realCard).join('')}</div>
     </div></section>
@@ -107,7 +107,7 @@
       <div class="grid">${how.steps.map((s,i)=>`<div class="step rv" style="--d:${i*120}"><span class="n">0${i+1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('')}</div>
     </div></section>
 
-    <section class="reasons sec" style="background:var(--mist)"><div class="wrap">
+    <section class="reasons sec curtain" style="background:var(--mist)"><div class="wrap">
       <div class="img rv">${media('reasons')}</div>
       <div><h2 class="rv">${esc(t.promise.title)}</h2><ol>${t.promise.items.map((p,i)=>`<li class="rv" style="--d:${i*120}">${esc(p)}</li>`).join('')}</ol>
       <p class="wink rv" style="--d:400"><i aria-hidden="true">&#9786;</i><span>${esc(t.wink)}</span></p></div>
@@ -196,11 +196,43 @@
     let tk=0;const tick=()=>{tk=0;const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`;
       if(still)return;const H=innerHeight;par.forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>H)return;const p=((r.top+r.height/2)-H/2)/H;im.style.setProperty('--py',(p*-28).toFixed(1)+'px')})};
     addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(tick)}},{passive:true});tick();
+    if(still){const c=document.getElementById('clock');if(c)c.textContent='6:00';const R=document.getElementById('ruler');if(R)R.classList.add('done')}
+    if(!still){heroFx();typed();tilt();stripAuto();curtains();rulerClock()}
     // magnetic buttons
     if(!still&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.btn').forEach(b=>{
       b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');b.style.translate=`${(e.clientX-r.left-r.width/2)/r.width*6}px ${(e.clientY-r.top-r.height/2)/r.height*6}px`});
       b.addEventListener('pointerleave',()=>{b.style.translate=''})});
   }
+  function heroFx(){const hero=document.getElementById('hero');if(!hero||!matchMedia('(hover:hover)').matches)return;
+    let tx=0,ty=0,x=0,y=0,raf=0;const media=hero.querySelector('.media');
+    const loop=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;media.style.translate=`${x*-26}px ${y*-18}px`;hero.style.setProperty('--gx',(50+x*50)+'%');hero.style.setProperty('--gy',(50+y*50)+'%');
+      raf=Math.abs(tx-x)+Math.abs(ty-y)>.001?requestAnimationFrame(loop):0};
+    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;hero.classList.add('lit');if(!raf)raf=requestAnimationFrame(loop)});
+    hero.addEventListener('pointerleave',()=>{tx=ty=0;hero.classList.remove('lit');if(!raf)raf=requestAnimationFrame(loop)})}
+  function typed(){const el=document.getElementById('typed');if(!el)return;let W=[];try{W=JSON.parse(el.dataset.words)}catch(e){return}
+    let w=0,c=0,del=false;clearTimeout(typed.t);
+    const step=()=>{if(!el.isConnected)return;const word=W[w];c+=del?-1:1;el.textContent=word.slice(0,c);
+      let d=del?32:70;if(!del&&c>=word.length){del=true;d=1700}else if(del&&c<=0){del=false;w=(w+1)%W.length;d=350}
+      typed.t=setTimeout(step,d)};typed.t=setTimeout(step,1600)}
+  function tilt(){if(!matchMedia('(hover:hover)').matches)return;
+    document.querySelectorAll('.card,.ex,.rc').forEach(el=>{
+      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+        el.style.setProperty('--rx',((.5-py)*9).toFixed(2)+'deg');el.style.setProperty('--ry',((px-.5)*11).toFixed(2)+'deg');
+        el.style.setProperty('--sx',(px*100)+'%');el.style.setProperty('--sy',(py*100)+'%');el.classList.add('tilt')});
+      el.addEventListener('pointerleave',()=>{el.classList.remove('tilt');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})})}
+  function stripAuto(){const st=document.getElementById('strip');if(!st)return;let hold=false,seen=false;clearInterval(stripAuto.t);
+    const stop=()=>{hold=true},go=()=>{hold=false};
+    ['pointerenter','focusin','touchstart','wheel'].forEach(ev=>st.addEventListener(ev,stop,{passive:true}));['pointerleave','focusout'].forEach(ev=>st.addEventListener(ev,go));
+    new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(st);
+    stripAuto.t=setInterval(()=>{if(hold||!seen||document.hidden||!st.isConnected)return;const rtl=document.dir=='rtl',card=st.firstElementChild;if(!card)return;
+      const stepW=card.getBoundingClientRect().width+24,max=st.scrollWidth-st.clientWidth,pos=Math.abs(st.scrollLeft);
+      if(pos>=max-8)st.scrollTo({left:0,behavior:'smooth'});else st.scrollBy({left:(rtl?-1:1)*stepW,behavior:'smooth'})},3800)}
+  function curtains(){const secs=[...document.querySelectorAll('.curtain')];if(!secs.length)return;let tk=0;
+    const f=()=>{tk=0;const H=innerHeight;secs.forEach(s=>{const r=s.getBoundingClientRect();const p=Math.min(1,Math.max(0,(H-r.top)/(H*.55)));s.style.setProperty('--cv',(1-p).toFixed(3))})};
+    addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f()}
+  function rulerClock(){const r=document.getElementById('ruler'),el=document.getElementById('clock');if(!r||!el)return;
+    const run=()=>{const D=3600,t0=performance.now();const s=t=>{const p=Math.min(1,(t-t0-300)/D);if(p<0)return requestAnimationFrame(s);const m=Math.round(p*360);el.textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0');if(p<1)requestAnimationFrame(s);else r.classList.add('done')};requestAnimationFrame(s)};
+    if(r.classList.contains('in'))run();else{const o=new MutationObserver(()=>{if(r.classList.contains('in')){o.disconnect();run()}});o.observe(r,{attributes:true,attributeFilter:['class']})}}
   function count(el){if(el.dataset.done)return;el.dataset.done=1;const m=/^(\d+)(%?)$/.exec(el.dataset.fig);if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const n=+m[1],node=el.firstChild,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));node.nodeValue=v+m[2]+' ';if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
   function render(keep){const t=SITE[lang];const y=scrollY;

@@ -33,7 +33,9 @@ window.SITE = {
    "ctaNote": "",
    "meta": [],
    "sub": "ייעוץ ארגוני ובינה מלאכותית, לעסקים שרוצים לעבוד חכם יותר.",
-   "line": "אני בונה איתכם את הכלים ומלמד את הצוות שלכם להשתמש בהם."
+   "line": "אני בונה איתכם את הכלים ומלמד את הצוות שלכם להשתמש בהם.",
+   "typedLead": "למשל:",
+   "typed": ["דשבורד רווחיות", "אוטומציה למענה ללקוחות", "סדנת AI לצוות", "סדר ב-CRM", "אתר לקליניקה", "כלי פנימי שחוסך שעות"]
   },
   "scene": [
    [
@@ -585,7 +587,9 @@ window.SITE = {
    "ctaNote": "",
    "meta": [],
    "sub": "Organizational consulting and AI, for businesses that want to work smarter.",
-   "line": "I build the tools with you and teach your team to use them."
+   "line": "I build the tools with you and teach your team to use them.",
+   "typedLead": "For example:",
+   "typed": ["a profitability dashboard", "customer-reply automation", "an AI workshop for your team", "a tidy CRM", "a clinic website", "an internal tool that saves hours"]
   },
   "scene": [
    [
