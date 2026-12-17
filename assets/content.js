@@ -2,8 +2,9 @@
 window.SITE = {
  "contact": {
   "email": "Dortzoobery.ai@gmail.com",
-  "phone": "",
-  "linkedin": ""
+  "phone": "052-541-5048",
+  "linkedin": "https://www.linkedin.com/in/dor-tzoobery-49842a254/",
+  "formEndpoint": "https://formspree.io/f/mvkrqeql"
  },
  "he": {
   "dir": "rtl",
@@ -20,7 +21,7 @@ window.SITE = {
    "faq": "שאלות",
    "cta": "לקבוע שיחה"
   },
-  "draft": "טיוטה פרטית. הטלפון והלינקדאין עוד יתווספו.",
+  "draft": "",
   "hero": {
    "kicker": "",
    "title": "שותף לצמיחה של העסק שלכם.",
@@ -386,7 +387,9 @@ window.SITE = {
    "linkedin": "לינקדאין",
    "soon": "יתווסף",
    "foot": "ייעוץ ארגוני ובנייה עם AI",
-   "cover": "שיחה של 20 דקות"
+   "cover": "שיחה של 20 דקות",
+   "form": {"title": "או השאירו פרטים ואחזור אליכם", "name": "שם", "role": "תפקיד", "hours": "מספר שעות", "hoursHint": "מספרים בלבד", "project": "על הפרויקט", "phone": "טלפון", "email": "אימייל", "send": "שליחה", "sending": "שולח…", "ok": "תודה! הפרטים נשלחו, אחזור אליכם בהקדם.", "mail": "נפתחה אצלכם הודעת מייל מוכנה עם כל הפרטים. נשאר רק ללחוץ על שליחה.", "noMail": "לא נפתחה הודעה? העתיקו את הפרטים ושלחו אותם ל-", "copy": "העתקת הפרטים", "copied": "הועתק", "err": "משהו לא עבד. נסו שוב, או כתבו לי ישירות ל-", "req": "נא למלא שם ודרך ליצירת קשר (טלפון או אימייל).", "subject": "פנייה חדשה מהאתר", "fallback": "מהעמוד הזה אי אפשר לשלוח ישירות. בחרו איך לשלוח לי את הפרטים, הם כבר מוכנים:", "viaWa": "שליחה בוואטסאפ", "viaMail": "שליחה במייל"},
+   "phoneCopied": "המספר הועתק"
   },
   "about": {
    "title": "עליי",
@@ -570,7 +573,7 @@ window.SITE = {
    "faq": "FAQ",
    "cta": "Book a call"
   },
-  "draft": "Private draft. Phone and LinkedIn still to come.",
+  "draft": "",
   "hero": {
    "kicker": "",
    "title": "A partner in your business’s growth.",
@@ -936,7 +939,9 @@ window.SITE = {
    "linkedin": "LinkedIn",
    "soon": "coming soon",
    "foot": "Organizational consulting and building with AI",
-   "cover": "A 20-minute call"
+   "cover": "A 20-minute call",
+   "form": {"title": "Or leave your details and I'll get back to you", "name": "Name", "role": "Role", "hours": "Number of hours", "hoursHint": "Numbers only", "project": "About the project", "phone": "Phone", "email": "Email", "send": "Send", "sending": "Sending…", "ok": "Thanks! Your details were sent. I'll be in touch soon.", "mail": "A ready email with all your details just opened. Just press send.", "noMail": "No email opened? Copy the details and send them to ", "copy": "Copy details", "copied": "Copied", "err": "Something went wrong. Try again, or write to me directly at ", "req": "Please fill in your name and a way to reach you (phone or email).", "subject": "New enquiry from the website", "fallback": "This page can't send directly. Pick how to send me your details, they're ready to go:", "viaWa": "Send on WhatsApp", "viaMail": "Send by email"},
+   "phoneCopied": "Number copied"
   },
   "about": {
    "title": "About",
