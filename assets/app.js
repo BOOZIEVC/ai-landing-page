@@ -156,7 +156,12 @@
     <section class="sec"><div class="wrap"><h2 class="rv" style="margin-bottom:36px">${esc(a.degreeTitle)}</h2>
       <div class="deg">${a.degrees.map((d,i)=>`<div class="d rv" style="--d:${i*120}"><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div>`).join('')}</div></div></section>
     <section class="sec"><div class="wrap"><h2 class="rv" style="margin-bottom:36px">${esc(a.certTitle)}</h2>
-      <div class="certs">${a.certs.map((c,i)=>`<div class="cert rv" style="--d:${(i%3)*90}"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div></div></section>
+      <div class="certs">${a.certs.map((c,i)=>`<div class="cert rv" style="--d:${(i%3)*90}"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div>
+      ${a.gallery?`<h3 class="gal-title rv">${esc(a.gallery.title)}</h3><p class="gal-hint rv">${esc(a.gallery.hint)}</p>
+      <ul class="gal">${a.gallery.items.map((g,i)=>`<li class="rv" style="--d:${(i%3)*90}"><button class="gal-open" data-i="${i}" aria-label="${esc(a.gallery.open)}: ${esc(g[1])}"><img src="${esc(g[0])}" alt="${esc(a.gallery.alt+g[1])}" loading="lazy"></button>
+        <div class="gal-cap"><b dir="ltr">${esc(g[1])}</b><span>${esc(g[2])} · ${esc(g[3].split('-').reverse().join('.'))}</span>${g[4]?`<a href="${esc(g[4])}" target="_blank" rel="noopener">${esc(a.gallery.verify)} ↗</a>`:''}</div></li>`).join('')}</ul>
+      <dialog class="lb" id="lb" aria-label="${esc(a.gallery.title)}"><button class="lb-x" data-lb="x" aria-label="${esc(a.gallery.close)}">&times;</button>
+        <button class="lb-nav lb-prev" data-lb="-1" aria-label="${esc(a.gallery.prev)}">&rsaquo;</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure><button class="lb-nav lb-next" data-lb="1" aria-label="${esc(a.gallery.next)}">&lsaquo;</button></dialog>`:''}</div></section>
     <section class="sec"><div class="wrap two">
       <div class="rv"><h2>${esc(a.expTitle)}</h2>${a.exp.map(e=>`<div class="cert" style="border-top:1px solid var(--line)"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join('')}</div>
       <div class="rv" style="--d:120"><h2>${esc(a.specTitle)}</h2><div class="tags">${a.spec.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
@@ -191,7 +196,13 @@
   function wireTheme(){const b=document.getElementById('theme-btn');if(!b)return;
     b.onclick=()=>{const go=()=>{THEME=THEME=='dark'?'light':'dark';applyTheme();const t=SITE[lang].theme,l=THEME=='dark'?t.toLight:t.toDark;b.setAttribute('aria-pressed',THEME=='dark');b.setAttribute('aria-label',l);b.title=l};
       if(document.startViewTransition&&!STILL())document.startViewTransition(go);else go()}}
-  function wire(){wireA11y();wireTheme();
+  function wireGallery(){const lb=document.getElementById('lb');if(!lb)return;const G=SITE[lang].about.gallery.items,A=SITE[lang].about.gallery;let i=0,from=null;
+    const show=n=>{i=(n+G.length)%G.length;const g=G[i];const im=document.getElementById('lb-img');im.src=g[0];im.alt=A.alt+g[1];document.getElementById('lb-cap').textContent=g[1]+' · '+g[2]};
+    document.querySelectorAll('.gal-open').forEach(b=>b.onclick=()=>{from=b;show(+b.dataset.i);lb.showModal()});
+    lb.addEventListener('click',e=>{const d=e.target.closest('[data-lb]');if(d){d.dataset.lb=='x'?lb.close():show(i+(+d.dataset.lb)*(document.dir=='rtl'?-1:1))}else if(e.target==lb)lb.close()});
+    lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();show(i+((e.key=='ArrowRight')==(document.dir=='rtl')?-1:1))}});
+    lb.addEventListener('close',()=>{if(from)from.focus()})}
+  function wire(){wireA11y();wireTheme();wireGallery();
     const hdr=document.getElementById('hdr');
     const onS=()=>hdr.classList.toggle('scrolled',scrollY>20);onS();addEventListener('scroll',onS,{passive:true});
     document.getElementById('burger').onclick=()=>hdr.classList.toggle('open');

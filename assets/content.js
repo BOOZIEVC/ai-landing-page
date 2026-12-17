@@ -1279,3 +1279,14 @@ window.SITE.he.theme={toDark:"מעבר למצב כהה",toLight:"מעבר למצ
 window.SITE.en.theme={toDark:"Switch to dark mode",toLight:"Switch to light mode"};
 window.SITE.he.contact.emailBtn="אימייל";
 window.SITE.en.contact.emailBtn="Email";
+
+/* certificate gallery on the About page */
+(function(){const items=[
+  ["img/certs/openai-consultative.jpg","OpenAI Consultative Solutions Practitioner","OpenAI","2026-08",""],
+  ["img/certs/openai-foundational.jpg","OpenAI Foundational Knowledge","OpenAI","2026-08",""],
+  ["img/certs/paessler-sales-2026.jpg","Paessler PRTG Sales Professional 2026","Paessler","2026-09",""],
+  ["img/certs/ibm-foundation-models.jpg","Generative AI: Foundation Models and Platforms","IBM · Coursera","2025-12","https://coursera.org/verify/GMJUTPHURNRW"],
+  ["img/certs/ibm-prompt-engineering.jpg","Prompt Engineering for Generative AI: Build Better AI Prompts","IBM · Coursera","2025-11","https://coursera.org/verify/KEIJ6MYY0WMX"],
+  ["img/certs/ibm-genai-essentials.jpg","Generative AI Essentials: From Fundamentals to Real-World Applications","IBM · Coursera","2025-11","https://coursera.org/verify/NO9ME8ZINL64"]];
+window.SITE.he.about.gallery={title:"התעודות עצמן",hint:"לחצו על תעודה כדי לראות אותה בגדול.",open:"הצגת התעודה בגדול",close:"סגירה",prev:"התעודה הקודמת",next:"התעודה הבאה",verify:"אימות התעודה",alt:"תעודה: ",items};
+window.SITE.en.about.gallery={title:"The certificates",hint:"Click a certificate to see it full size.",open:"View the certificate full size",close:"Close",prev:"Previous certificate",next:"Next certificate",verify:"Verify certificate",alt:"Certificate: ",items};})();
