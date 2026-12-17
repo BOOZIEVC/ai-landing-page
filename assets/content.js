@@ -1121,7 +1121,7 @@ window.SITE.he.advisor = {
  "title": "יועץ מהיר",
  "sub": "3 שאלות, ותדעו מה מתאים לכם",
  "teaser": "תקועים עם משהו? 3 שאלות ואגיד לכם מה אני יכול לבנות לכם.",
- "hi": "היי! אני העוזר של דור. נעבור על 3 שאלות קצרות, ואגיד לכם איזה שירות הכי מתאים.",
+ "hi": "שלום! אני העוזר של דור. שלוש שאלות קצרות, ואגיד לכם איזה שירות הכי מתאים לכם.",
  "q1": "קודם כל, מי אתם?",
  "who": [
   "עסק קטן",
@@ -1129,26 +1129,26 @@ window.SITE.he.advisor = {
   "צוות בארגון",
   "אקדמיה או גוף ציבורי"
  ],
- "q2": "מה הכי מציק לכם עכשיו?",
+ "q2": "מה הכי מעכב אתכם כרגע?",
  "pain": [
-  "לא רואים את המספרים של העסק",
-  "יותר מדי עבודה ידנית",
-  "אותן שאלות מלקוחות כל יום",
+  "אין לנו תמונה ברורה של המספרים",
+  "יש יותר מדי עבודה ידנית",
+  "לקוחות שואלים את אותן שאלות כל יום",
   "הצוות לא יודע לעבוד עם AI",
   "צריך אתר, תוכן או חומרי שיווק",
-  "לא יודעים מאיפה להתחיל"
+  "לא ברור מאיפה להתחיל"
  ],
  "q3": "ואיך הייתם רוצים לעבוד?",
  "how": [
   "שדור יבנה בשבילנו",
-  "ללמוד לעשות את זה לבד",
+  "ללמוד לעשות את זה בעצמנו",
   "גם וגם"
  ],
- "thinking": "רגע, בודק מה מתאים…",
- "resTitle": "מה שהייתי ממליץ:",
- "service": "השירות",
+ "thinking": "רגע, אני בודק מה הכי מתאים לכם…",
+ "resTitle": "ההמלצה שלי:",
+ "service": "השירות המומלץ",
  "example": "דוגמה דומה",
- "format": "איך עובדים",
+ "format": "מסגרת העבודה",
  "build": "מה נבנה",
  "keep": "מה יישאר אצלכם",
  "next": "רוצים שדור יחזור אליכם עם הצעה?",
@@ -1157,7 +1157,21 @@ window.SITE.he.advisor = {
  "restart": "להתחיל מחדש",
  "close": "סגירה",
  "summary": "פנייה מהיועץ המהיר",
- "note": "ההמלצה נבנית מהשירותים שבאתר. בשיחה של 20 דקות דור יגיד לכם בדיוק מה אפשר."
+ "note": "ההמלצה נבנית מהשירותים שבאתר. בשיחה של 20 דקות דור יגיד לכם בדיוק מה אפשר.",
+ "services": [
+  [
+   "בנייה",
+   "בניית דשבורדים, אתרים, כלים פנימיים ואוטומציות על הנתונים שלכם. הכול נשאר אצלכם."
+  ],
+  [
+   "ייעול",
+   "סידור נתונים, חיבור בין מערכות ובניית תבניות מענה ללקוחות, כדי שפחות עבודה תיעשה ידנית."
+  ],
+  [
+   "הדרכה",
+   "סדנאות לצוותים וליווי אישי 1:1, כדי שתדעו לעשות את זה בעצמכם."
+  ]
+ ]
 };
 window.SITE.en.advisor = {
  "launch": "What fits me?",
@@ -1188,8 +1202,8 @@ window.SITE.en.advisor = {
   "Both"
  ],
  "thinking": "One moment, checking what fits…",
- "resTitle": "Here's what I'd recommend:",
- "service": "Service",
+ "resTitle": "My recommendation:",
+ "service": "Recommended service",
  "example": "A similar example",
  "format": "How we'd work",
  "build": "What we build",
@@ -1200,8 +1214,22 @@ window.SITE.en.advisor = {
  "restart": "Start over",
  "close": "Close",
  "summary": "Enquiry from the quick advisor",
- "note": "The recommendation is built from the services on this site. In a 20-minute call Dor will tell you exactly what's possible."
+ "note": "The recommendation is built from the services on this site. In a 20-minute call Dor will tell you exactly what's possible.",
+ "services": [
+  [
+   "Building",
+   "Dashboards, websites, internal tools and automations, built on your data. Everything stays with you."
+  ],
+  [
+   "Streamlining",
+   "Organizing data, connecting systems and building customer-reply templates, so less work is done by hand."
+  ],
+  [
+   "Teaching",
+   "Team workshops and 1:1 coaching, so you can do it yourselves."
+  ]
+ ]
 };
 /* 6-hour builder */
-window.SITE.he.builder = {"sub": "בנו את 6 השעות שלכם: בחרו חלקים, שנו את האורך וגררו כדי לסדר. או התחילו מדוגמה.", "presets": "התחילו מדוגמה", "add": "הוסיפו חלק", "free": "פנויות", "of": "מתוך 6:00", "full": "6 השעות מלאות. קצרו או הסירו חלק כדי להוסיף.", "clear": "ניקוי", "plan": "התוכנית שלי ל-6 שעות", "send": "אהבתם? שלחו לי את התוכנית ונדבר.", "wa": "שליחה בוואטסאפ", "form": "מילוי הטופס", "less": "פחות זמן", "more": "יותר זמן", "remove": "הסרה", "hint": "טיפ: אפשר לגרור חלק כדי לשנות את הסדר.", "empty": "לחצו על חלק למטה כדי להתחיל", "blocks": [["סדנה לצוות", "k1", 3], ["1:1", "k2", 1.5], ["הגדרה", "k4", 1], ["בניית כלי", "k3", 2], ["הסבר והדרכה", "k2", 1], ["מסירה ותיקונים", "k4", 1]]};
-window.SITE.en.builder = {"sub": "Build your own 6 hours: pick parts, change their length, and drag to reorder. Or start from an example.", "presets": "Start from an example", "add": "Add a part", "free": "free", "of": "of 6:00", "full": "All 6 hours are used. Shorten or remove a part to add another.", "clear": "Clear", "plan": "My 6-hour plan", "send": "Like it? Send me the plan and let's talk.", "wa": "Send on WhatsApp", "form": "Fill in the form", "less": "Less time", "more": "More time", "remove": "Remove", "hint": "Tip: drag a part to change the order.", "empty": "Tap a part below to start", "blocks": [["Team workshop", "k1", 3], ["1:1", "k2", 1.5], ["Definition", "k4", 1], ["Building the tool", "k3", 2], ["Explaining and training", "k2", 1], ["Delivery and revisions", "k4", 1]]};
+window.SITE.he.builder = {"mine":"התוכנית שלכם","mix":"ואפשר גם לשלב. בנו כאן את 6 השעות שלכם:","fromEx":"או לחצו על דוגמה למעלה כדי להתחיל ממנה.","copy":"התחילו מזה","sub": "בנו את 6 השעות שלכם: בחרו חלקים, שנו את האורך וגררו כדי לסדר. או התחילו מדוגמה.", "presets": "התחילו מדוגמה", "add": "הוסיפו חלק", "free": "פנויות", "of": "מתוך 6:00", "full": "6 השעות מלאות. קצרו או הסירו חלק כדי להוסיף.", "clear": "ניקוי", "plan": "התוכנית שלי ל-6 שעות", "send": "אהבתם? שלחו לי את התוכנית ונדבר.", "wa": "שליחה בוואטסאפ", "form": "מילוי הטופס", "less": "פחות זמן", "more": "יותר זמן", "remove": "הסרה", "hint": "טיפ: אפשר לגרור חלק כדי לשנות את הסדר.", "empty": "לחצו על חלק למטה כדי להתחיל", "blocks": [["סדנה לצוות", "k1", 3], ["1:1", "k2", 1.5], ["הגדרה", "k4", 1], ["בניית כלי", "k3", 2], ["הסבר והדרכה", "k2", 1], ["מסירה ותיקונים", "k4", 1]]};
+window.SITE.en.builder = {"mine":"Your plan","mix":"And you can mix them. Build your own 6 hours here:","fromEx":"Or click an example above to start from it.","copy":"Start from this","sub": "Build your own 6 hours: pick parts, change their length, and drag to reorder. Or start from an example.", "presets": "Start from an example", "add": "Add a part", "free": "free", "of": "of 6:00", "full": "All 6 hours are used. Shorten or remove a part to add another.", "clear": "Clear", "plan": "My 6-hour plan", "send": "Like it? Send me the plan and let's talk.", "wa": "Send on WhatsApp", "form": "Fill in the form", "less": "Less time", "more": "More time", "remove": "Remove", "hint": "Tip: drag a part to change the order.", "empty": "Tap a part below to start", "blocks": [["Team workshop", "k1", 3], ["1:1", "k2", 1.5], ["Definition", "k4", 1], ["Building the tool", "k3", 2], ["Explaining and training", "k2", 1], ["Delivery and revisions", "k4", 1]]};

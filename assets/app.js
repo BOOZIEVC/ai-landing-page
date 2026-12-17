@@ -81,13 +81,14 @@
     </div></section>
 
     <section class="sec hours curtain" id="hours" style="background:var(--mist)"><div class="wrap">
-      <div class="ruler rv" id="ruler">${bgw(33)}<h2>${esc(how.rulerTitle)}</h2><p class="rs">${esc(t.builder.sub)}</p>
-        <div class="presets"><span>${esc(t.builder.presets)}:</span>${how.ruler.map((row,i)=>`<button class="pre" data-p="${i}">${esc(row[0])}</button>`).join('')}<button class="pre clr" id="b-clear">${esc(t.builder.clear)}</button></div>
-        <div class="hrs"><span class="clock" aria-live="polite"><b id="clock">0:00</b><small>${esc(t.builder.of)}</small></span><div class="hgrid">${[1,2,3,4,5,6].map(n=>`<span style="--n:${n}"><b>${n}</b>${lang=='he'?'שעה':'hour'}</span>`).join('')}</div></div>
-        <div class="trk-wrap"><span class="who" id="b-name"></span><div class="track" id="track"></div></div>
+      <div class="ruler rv" id="ruler">${bgw(33)}<h2>${esc(how.rulerTitle)}</h2><p class="rs">${esc(how.rulerSub)}</p>
+        <div class="hrs"><span class="clock" aria-hidden="true"><b id="clock">0:00</b><small>${lang=='he'?'שעות':'hours'}</small></span><div class="hgrid">${[1,2,3,4,5,6].map(n=>`<span style="--n:${n}"><b>${n}</b>${lang=='he'?'שעה':'hour'}</span>`).join('')}</div></div>
+        ${how.ruler.map((row,ri)=>{let i=0,at=0;return `<div class="rrow ex-row" data-p="${ri}" role="button" tabindex="0" title="${esc(t.builder.copy)}"><span class="who">${esc(row[0])}<em>${esc(t.builder.copy)} ↓</em></span><div class="bar">${row[1].map(sg=>`<span class="seg ${sg[0]}" style="grid-column:span ${Math.round(sg[1]*2)};--i:${i++};--at:${(at+=sg[1])-sg[1]};--len:${sg[1]}"><b>${esc(sg[2])}</b><small>${esc(dur(sg[1]))}</small></span>`).join('')}</div></div>`}).join('')}
         <div class="total"><span></span><div class="brace"><span>${lang=='he'?'סה״כ 6 שעות':'6 hours in total'}</span></div></div>
+        <div class="mine-head"><p class="rn">${esc(t.builder.mix)}</p><button class="pre clr" id="b-clear">${esc(t.builder.clear)}</button></div>
+        <div class="rrow mine"><span class="who">${esc(t.builder.mine)}<span class="mclock"><b id="mclock">0:00</b> ${esc(t.builder.of)}</span></span><div class="track" id="track"></div></div>
         <div class="palette"><span>${esc(t.builder.add)}:</span>${t.builder.blocks.map((b,i)=>`<button class="pal ${b[1]}" data-b="${i}"><i>+</i>${esc(b[0])}<small>${esc(dur(b[2]))}</small></button>`).join('')}</div>
-        <p class="b-hint">${esc(t.builder.hint)}</p>
+        <p class="b-hint">${esc(t.builder.fromEx)} ${esc(t.builder.hint)}</p>
         <div class="b-send" id="b-send"><p>${esc(t.builder.send)}</p><div><a class="btn light" id="b-wa" target="_blank" rel="noopener">${esc(t.builder.wa)} ${AR}</a><button class="btn ghost" id="b-form">${esc(t.builder.form)}</button></div></div></div>
     </div></section>
 
@@ -182,7 +183,7 @@
     const pick=()=>{const {who,pain,how}=ans,group=who>=2;
       const CASE=[0,4,5,2,who==0?3:1,[3,0,4,2][who]][pain];
       const PIL=pain==5?[0,2,1][how]:[0,1,1,2,0][pain];
-      const FMT=pain==5?3:how==0?2:how==1?(group?0:1):(group?0:2);return{c:t.cases.items[CASE],p:t.pillars.items[PIL],f:t.how.formats[FMT]}};
+      const FMT=pain==5?3:how==0?2:how==1?(group?0:1):(group?0:2);return{c:t.cases.items[CASE],p:(A.services||t.pillars.items)[PIL],f:t.how.formats[FMT]}};
     const result=async()=>{await bot(esc(A.thinking));const {c,p,f}=pick();
       await bot(`<b class="rt">${esc(A.resTitle)}</b>
         <div class="rcard"><span class="lbl">${esc(A.service)}</span><h4>${esc(p[0])}</h4><p>${esc(p[1])}</p></div>
@@ -202,14 +203,17 @@
     launch.onclick=()=>panel.classList.contains('on')?close():open();$('adv-x').onclick=close;
     addEventListener('keydown',e=>{if(e.key=='Escape'&&panel.classList.contains('on'))close()});
     $('adv-tx').onclick=e=>{e.stopPropagation();teaser.hidden=true;LS.set('advSeen','1')};teaser.onclick=open;
-    if(!LS.get('advSeen'))later(()=>{if(!panel.classList.contains('on'))teaser.hidden=false},7000);
+    if(!LS.get('advSeen'))later(()=>{if(panel.classList.contains('on'))return;teaser.hidden=false;
+      later(()=>{teaser.classList.add('bye');later(()=>{teaser.hidden=true;teaser.classList.remove('bye')},450)},6500)},7000);
+    const box=document.getElementById('adv'),fm=document.getElementById('cform');
+    if(fm)new IntersectionObserver(es=>{const v=es[0].isIntersecting&&!panel.classList.contains('on');box.classList.toggle('away',v);if(v)teaser.hidden=true},{threshold:.15}).observe(fm);
   }
   function builder(){const t=SITE[lang],B=t.builder,how=t.how,$=id=>document.getElementById(id),trk=$('track'),R=$('ruler');if(!trk)return;
     let plan=[],uid=0,auto=true,shown=0,cyc=null;const KEY='plan6';
     const kindOf=l=>{const b=B.blocks.find(x=>x[0]==l);return b?b[1]:null};
     const total=()=>plan.reduce((a,b)=>a+b.h,0);
     const fmt=h=>Math.floor(h)+':'+(h%1?'30':'00');
-    const clock=to=>{const el=$('clock'),from=shown,t0=performance.now(),D=700;shown=to;
+    const clock=to=>{const el=$('mclock'),from=shown,t0=performance.now(),D=700;shown=to;
       const s=n=>{const p=Math.min(1,(n-t0)/D),v=from+(to-from)*(1-Math.pow(1-p,3)),m=Math.round(v*60);el.textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0');if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s);
       R.classList.toggle('full',to>=6)};
     const save=()=>{if(!auto)LS.set(KEY,JSON.stringify(plan.map(b=>[b.l,b.k,b.h])))};
@@ -218,25 +222,22 @@
           <b>${esc(b.l)}</b><small>${esc(dur(b.h))}</small>
           <span class="ctl"><button data-a="-" aria-label="${esc(B.less)}">−</button><button data-a="+" aria-label="${esc(B.more)}">+</button><button data-a="x" aria-label="${esc(B.remove)}">×</button></span></div>`;at+=b.h;b.fresh=false;return html}).join('')+
         (total()<6?`<div class="slot" style="--n:${Math.round((6-total())*2)}">${plan.length?`+ ${esc(fmt(6-total()))} ${esc(B.free)}`:esc(B.empty)}</div>`:'');
-      if(mode=='fill'){trk.classList.remove('run');void trk.offsetWidth;trk.classList.add('run')}
       clock(total());
-      const sum=`${B.plan}${$('b-name').textContent?' · '+$('b-name').textContent:''}\n`+plan.map(b=>`• ${b.l} – ${dur(b.h)}`).join('\n')+`\n= ${fmt(total())} / 6:00`;
+      const sum=`${B.plan}\n`+plan.map(b=>`• ${b.l} – ${dur(b.h)}`).join('\n')+`\n= ${fmt(total())} / 6:00`;
       const ph=(SITE.contact.phone||'').replace(/\D/g,'').replace(/^0/,'972');$('b-wa').href=`https://wa.me/${ph}?text=${encodeURIComponent(sum)}`;$('b-send').dataset.sum=sum;
       $('b-send').classList.toggle('on',plan.length>0);save()};
     const update=(fn,mode)=>{const go=()=>{fn();draw(mode)};if(document.startViewTransition&&mode!='fill'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()};
-    const load=(i,quiet)=>{const row=how.ruler[i];$('b-name').textContent=row[0];document.querySelectorAll('.pre').forEach(p=>p.classList.toggle('on',+p.dataset.p===i));
-      plan=row[1].map(sg=>({id:++uid,l:sg[2].replace(/\s*למנהל \/ עובד|\s*for a manager \/ employee/,'')==sg[2]?sg[2]:sg[2],k:sg[0],h:sg[1]}));shown=0;draw('fill')};
+    const load=i=>{const row=how.ruler[i];update(()=>{plan=row[1].map(sg=>({id:++uid,l:sg[2],k:sg[0],h:sg[1],fresh:true}))});document.querySelector('.rrow.mine')?.scrollIntoView({behavior:'smooth',block:'center'})};
     const stop=()=>{if(!auto)return;auto=false;clearInterval(cyc)};
     const add=bi=>{stop();const b=B.blocks[bi],left=6-total();if(left<.5){R.classList.add('shake');setTimeout(()=>R.classList.remove('shake'),450);toast(B.full);return}
-      update(()=>{plan.push({id:++uid,l:b[0],k:b[1],h:Math.min(b[2],left),fresh:true});$('b-name').textContent='';document.querySelectorAll('.pre').forEach(p=>p.classList.remove('on'))})};
-    R.querySelectorAll('.pre[data-p]').forEach(p=>p.onclick=()=>{stop();load(+p.dataset.p)});
-    $('b-clear').onclick=()=>{stop();update(()=>{plan=[];$('b-name').textContent='';document.querySelectorAll('.pre').forEach(p=>p.classList.remove('on'))})};
+      update(()=>{plan.push({id:++uid,l:b[0],k:b[1],h:Math.min(b[2],left),fresh:true})})};
+    R.querySelectorAll('.ex-row').forEach(r=>{r.onclick=()=>load(+r.dataset.p);r.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();load(+r.dataset.p)}}});
+    $('b-clear').onclick=()=>{stop();update(()=>{plan=[]})};
     R.querySelectorAll('.pal').forEach(p=>p.onclick=()=>add(+p.dataset.b));
     trk.addEventListener('click',e=>{const btn=e.target.closest('button[data-a]');if(!btn)return;stop();const i=+btn.closest('.blk').dataset.i,b=plan[i],a=btn.dataset.a;
       if(a=='x')update(()=>plan.splice(i,1));
       else if(a=='-'){if(b.h>.5)update(()=>{b.h-=.5})}
-      else{if(total()<6)update(()=>{b.h+=.5});else{toast(B.full)}}
-      $('b-name').textContent='';document.querySelectorAll('.pre').forEach(p=>p.classList.remove('on'))});
+      else{if(total()<6)update(()=>{b.h+=.5});else{toast(B.full)}}});
     // drag to reorder
     let drag=null;
     trk.addEventListener('pointerdown',e=>{const el=e.target.closest('.blk');if(!el||e.target.closest('button'))return;stop();drag={el,i:+el.dataset.i,x:e.clientX,y:e.clientY,on:false};el.setPointerCapture(e.pointerId)});
@@ -245,7 +246,7 @@
       const over=[...trk.querySelectorAll('.blk')].find(b=>{if(b==drag.el)return false;const r=b.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top-20&&e.clientY<=r.bottom+20});
       trk.querySelectorAll('.blk.tgt').forEach(b=>b.classList.remove('tgt'));if(over)over.classList.add('tgt');drag.to=over?+over.dataset.i:null});
     const end=()=>{if(!drag)return;const d=drag;drag=null;d.el.classList.remove('drag');d.el.style.translate='';
-      if(d.on&&d.to!=null&&d.to!==d.i)update(()=>{const [m]=plan.splice(d.i,1);plan.splice(d.to,0,m);$('b-name').textContent=''});else trk.querySelectorAll('.blk.tgt').forEach(b=>b.classList.remove('tgt'))};
+      if(d.on&&d.to!=null&&d.to!==d.i)update(()=>{const [m]=plan.splice(d.i,1);plan.splice(d.to,0,m)});else trk.querySelectorAll('.blk.tgt').forEach(b=>b.classList.remove('tgt'))};
     trk.addEventListener('pointerup',end);trk.addEventListener('pointercancel',end);
     trk.addEventListener('keydown',e=>{const el=e.target.closest('.blk');if(!el)return;const i=+el.dataset.i;
       if(e.key=='Delete'||e.key=='Backspace'){stop();update(()=>plan.splice(i,1))}
@@ -254,9 +255,7 @@
       const hr=$('f-hours');if(hr){hr.value=String(Math.ceil(total()));hr.dispatchEvent(new Event('input',{bubbles:true}))}$('cform')?.scrollIntoView({behavior:'smooth',block:'center'})};
     // start: saved plan, else a demo that cycles the examples until someone touches it
     let saved=null;try{saved=JSON.parse(LS.get(KEY)||'null')}catch(e){}
-    const begin=()=>{if(saved&&saved.length){auto=false;plan=saved.map(([l,k,h])=>({id:++uid,l,k,h}));draw('fill');return}
-      let i=0;load(i);cyc=setInterval(()=>{if(!auto||document.hidden)return;const r=R.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;i=(i+1)%how.ruler.length;load(i)},5200)};
-    R.addEventListener('pointerdown',stop,{capture:true});
+    const begin=()=>{auto=false;if(saved&&saved.length)plan=saved.map(([l,k,h])=>({id:++uid,l,k,h,fresh:true}));draw()};
     if(R.classList.contains('in'))begin();else{const o=new MutationObserver(()=>{if(R.classList.contains('in')){o.disconnect();begin()}});o.observe(R,{attributes:true,attributeFilter:['class']})}
   }
   function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el)}
@@ -296,7 +295,7 @@
     let tk=0;const tick=()=>{tk=0;const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`;
       if(still)return;const H=innerHeight;par.forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>H)return;const p=((r.top+r.height/2)-H/2)/H;im.style.setProperty('--py',(p*-28).toFixed(1)+'px')})};
     addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(tick)}},{passive:true});tick();
-    typed();stripAuto();curtains();builder();if(!still){heroFx();tilt()}
+    typed();stripAuto();curtains();rulerClock();builder();if(!still){heroFx();tilt()}
     // magnetic buttons
     if(!still&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.btn').forEach(b=>{
       b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');b.style.translate=`${(e.clientX-r.left-r.width/2)/r.width*6}px ${(e.clientY-r.top-r.height/2)/r.height*6}px`});
