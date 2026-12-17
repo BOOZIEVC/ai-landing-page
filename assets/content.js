@@ -434,11 +434,11 @@ window.SITE = {
      "IBM · Coursera · 2025"
     ],
     [
-     "Generative AI: Prompt Engineering Basics",
+     "Prompt Engineering for Generative AI: Build Better AI Prompts",
      "IBM · Coursera · 2025"
     ],
     [
-     "Generative AI: Introduction and Applications",
+     "Generative AI Essentials: From Fundamentals to Real-World Applications",
      "IBM · Coursera · 2025"
     ],
     [
@@ -988,11 +988,11 @@ window.SITE = {
      "IBM · Coursera · 2025"
     ],
     [
-     "Generative AI: Prompt Engineering Basics",
+     "Prompt Engineering for Generative AI: Build Better AI Prompts",
      "IBM · Coursera · 2025"
     ],
     [
-     "Generative AI: Introduction and Applications",
+     "Generative AI Essentials: From Fundamentals to Real-World Applications",
      "IBM · Coursera · 2025"
     ],
     [
