@@ -4,7 +4,8 @@ window.SITE = {
   "email": "Dortzoobery.ai@gmail.com",
   "phone": "052-541-5048",
   "linkedin": "https://www.linkedin.com/in/dor-tzoobery-49842a254/",
-  "formEndpoint": "https://formspree.io/f/mvkrqeql"
+  "formEndpoint": "https://formspree.io/f/mvkrqeql",
+  "scriptEndpoint": ""
  },
  "he": {
   "dir": "rtl",
@@ -1333,3 +1334,6 @@ for(const[l,d]of[["he",he],["en",en]])window.SITE[l].about.gallery.items.forEach
 /* where each degree is from, with a short line on what it covers */
 window.SITE.he.about.degrees=[["תואר שני בייעוץ ופיתוח ארגוני","מכללת עמק יזרעאל","ליווי ארגונים בתהליכי שינוי: אבחון ארגוני, עבודה עם צוותים והנהלות ופיתוח מנהלים."],["תואר ראשון במדעי ההתנהגות","מכללת עמק יזרעאל","שילוב של פסיכולוגיה, סוציולוגיה ואנתרופולוגיה: איך אנשים חושבים, מתנהגים ועובדים יחד."]];
 window.SITE.en.about.degrees=[["M.A. in Organizational Consulting and Development","Max Stern Yezreel Valley College","Guiding organizations through change: organizational diagnosis, working with teams and management, and leadership development."],["B.A. in Behavioral Sciences","Max Stern Yezreel Valley College","Psychology, sociology and anthropology combined: how people think, behave and work together."]];
+
+window.SITE.he.contact.form.okMail="תודה! הפרטים נשלחו, ושלחתי לכם מייל אישור. אחזור אליכם בהקדם.";
+window.SITE.en.contact.form.okMail="Thanks! Your details were sent, and a confirmation email is on its way. I'll be in touch soon.";

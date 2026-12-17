@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>חתימה למייל · דור צוברי</title>
+<style>body{font-family:Rubik,Arial,sans-serif;background:#f3f6fa;color:#071a2b;margin:0;padding:40px 20px;line-height:1.6}
+main{max-width:720px;margin:auto}h1{font-size:28px;margin:0 0 6px}p.lead{color:#56687a;margin:0 0 28px}
+.box{background:#fff;border-radius:16px;padding:28px;margin-bottom:18px;box-shadow:0 0 0 1px #dbe5ee}
+.box h2{font-size:15px;color:#56687a;margin:0 0 16px;font-weight:600}
+button{font:inherit;font-weight:600;margin-top:20px;padding:10px 20px;border-radius:999px;border:0;background:#071a2b;color:#fff;cursor:pointer}
+button.ok{background:#00a3a3}ol{padding-inline-start:20px}code{background:#e8eef5;padding:1px 6px;border-radius:6px}</style></head>
+<body><main><h1>החתימה שלך למייל</h1><p class="lead">אותה חתימה מופיעה במייל התודה שהאתר שולח לפונים.</p>
+<section class="box"><h2>עברית</h2><div id="sig-he"><table cellpadding="0" cellspacing="0" dir="rtl" style="font-family:Arial,sans-serif;color:#071a2b;border-collapse:collapse"><tr><td style="border-right:3px solid #00a3a3;padding-right:14px"><div style="font-size:17px;font-weight:bold;line-height:1.3">דור צוברי</div><div style="font-size:13px;color:#2f5bea;font-weight:bold;line-height:1.5">יועץ ארגוני ומומחה בינה מלאכותית</div><div style="font-size:13px;line-height:1.7;margin-top:6px"><a href="tel:+972525415048" style="color:#2f5bea;text-decoration:none" dir="ltr">052-541-5048</a> &nbsp;·&nbsp; <a href="mailto:Dortzoobery.ai@gmail.com" style="color:#2f5bea;text-decoration:none">Dortzoobery.ai@gmail.com</a><br><a href="https://boozievc.github.io/ai-landing-page/" style="color:#2f5bea;text-decoration:none">לאתר</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/dor-tzoobery-49842a254/" style="color:#2f5bea;text-decoration:none">LinkedIn</a></div></td></tr></table></div><button data-copy="sig-he">העתקת החתימה</button></section>
+<section class="box" dir="ltr"><h2>English</h2><div id="sig-en"><table cellpadding="0" cellspacing="0" dir="ltr" style="font-family:Arial,sans-serif;color:#071a2b;border-collapse:collapse"><tr><td style="border-left:3px solid #00a3a3;padding-left:14px"><div style="font-size:17px;font-weight:bold;line-height:1.3">Dor Tzoobery</div><div style="font-size:13px;color:#2f5bea;font-weight:bold;line-height:1.5">Organizational consultant and AI specialist</div><div style="font-size:13px;line-height:1.7;margin-top:6px"><a href="tel:+972525415048" style="color:#2f5bea;text-decoration:none" dir="ltr">+972525415048</a> &nbsp;·&nbsp; <a href="mailto:Dortzoobery.ai@gmail.com" style="color:#2f5bea;text-decoration:none">Dortzoobery.ai@gmail.com</a><br><a href="https://boozievc.github.io/ai-landing-page/" style="color:#2f5bea;text-decoration:none">Website</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/dor-tzoobery-49842a254/" style="color:#2f5bea;text-decoration:none">LinkedIn</a></div></td></tr></table></div><button data-copy="sig-en">Copy signature</button></section>
+<section class="box"><h2>איך להוסיף ל-Gmail</h2><ol>
+<li>לוחצים "העתקת החתימה" למעלה.</li>
+<li>ב-Gmail: גלגל השיניים ← <b>הצגת כל ההגדרות</b> ← לשונית <b>כללי</b> ← <b>חתימה</b> ← <b>יצירת חתימה חדשה</b>.</li>
+<li>מדביקים (Ctrl+V) בתיבה, בוחרים אותה תחת "ברירות מחדל של חתימה", וגוללים למטה ל<b>שמירת השינויים</b>.</li></ol></section>
+</main><script>
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const el=document.getElementById(b.dataset.copy),html=el.innerHTML,txt=el.innerText,t=b.textContent;
+try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})])}
+catch(x){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}
+b.textContent=b.dataset.copy=='sig-he'?'הועתק ✓':'Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},2200)});
+</script></body></html>

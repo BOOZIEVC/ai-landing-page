@@ -331,7 +331,13 @@
       const body=[[F.name,d.name],[F.role,d.role],[F.hours,d.hours],[F.project,d.project],[F.phone,d.phone],[F.email,d.email]].map(([k,v])=>k+': '+(v||'-')).join('\n');
       const btn=f.querySelector('button');btn.disabled=true;$('f-label').textContent=F.sending;
       const done=()=>{btn.disabled=false;$('f-label').textContent=F.send};
-      if(C.formEndpoint&&!/(^|\.)claude\.(ai|site)$|claudeusercontent/.test(location.hostname)){let r=null;
+      const offSite=/(^|\.)claude\.(ai|site)$|claudeusercontent/.test(location.hostname);
+      if(C.scriptEndpoint&&!offSite){let j=null;
+        try{const r=await fetch(C.scriptEndpoint,{method:'POST',body:new URLSearchParams({name:d.name,role:d.role,hours:d.hours,project:d.project,phone:d.phone,email:d.email,lang,_gotcha:$('f-gotcha').value})});j=await r.json()}catch(x){j=null}
+        if(j&&j.ok){say(esc(d.email?F.okMail:F.ok),'good');f.reset();done();return}
+        if(j&&j.error=='missing'){say(esc(F.req),'bad');done();return}
+        /* script unreachable: fall through to a ready email */}
+      else if(C.formEndpoint&&!offSite){let r=null;
         try{r=await fetch(C.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
           body:JSON.stringify({_subject:F.subject+' · '+d.name,name:d.name,role:d.role,hours:d.hours,project:d.project,phone:d.phone,email:d.email,_gotcha:$('f-gotcha').value})})}catch(x){r=null}
         if(r&&r.ok){say(esc(F.ok),'good');f.reset();done();return}
