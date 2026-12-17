@@ -147,6 +147,7 @@
     </main>`+contact(t)}
 
   function toolLogo(n){const I=(SITE.toolIcons||{})[n],M=(SITE.toolMono||{})[n];
+    const P=(SITE.toolImgs||{})[n];if(P)return `<img class="tl img${n=='Runway'?' inv':''}" src="${esc(P)}" width="18" height="18" alt="">`;
     if(I)return `<svg class="tl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="${I.d}" fill="${I.c||'currentColor'}"/></svg>`;
     if(M)return `<span class="tl mono" aria-hidden="true"${M[1]?` style="background:${M[1]};color:#fff"`:''}>${esc(M[0])}</span>`;return ''}
   function aboutPage(t){const a=t.about;

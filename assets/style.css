@@ -972,3 +972,8 @@ html.theme-dark .tags.tools .tl.mono:not([style]){background:#fff;color:var(--in
 .tags.tools a:hover .tl{transform:scale(1.15) rotate(-6deg)}
 .tags.tools a:hover .tl path[fill="currentColor"]{fill:currentColor}
 .tags.tools span.tl.mono{padding:0;border:0;width:18px;height:18px;font-size:11px}.tags.tools span.tl.mono:hover{background:inherit}
+.tags.tools img.tl{width:18px;height:18px;object-fit:contain}
+.tags.tools img.tl[src*=midjourney]{border-radius:5px}
+html.theme-dark .tags.tools img.tl.inv{filter:invert(1)}
+.tags.tools a:hover img.tl.inv{filter:invert(1)}
+html.theme-dark .tags.tools a:hover img.tl.inv{filter:none}
