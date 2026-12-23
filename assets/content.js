@@ -1337,3 +1337,14 @@ window.SITE.en.about.degrees=[["M.A. in Organizational Consulting and Developmen
 
 window.SITE.he.contact.form.okMail="תודה! הפרטים נשלחו, ושלחתי לכם מייל אישור. אחזור אליכם בהקדם.";
 window.SITE.en.contact.form.okMail="Thanks! Your details were sent, and a confirmation email is on its way. I'll be in touch soon.";
+/* quick jumps, phone contact bar and folded sections */
+window.SITE.he.jump={title:"לאן תרצו לקפוץ?",items:[
+ ["about","עליי","מי אני ומה הרקע שלי",1],["real","AI בעולם","מה עסקים כבר עושים היום",1],
+ ["work","מה אני עושה","בנייה, ייעול והדרכה"],["hours","6 שעות איתי","מתכננים סדנה או ליווי 1:1"],
+ ["build","דוגמאות","מה אפשר לבנות לכם"],["faq","שאלות","תשובות קצרות"]],
+ more:"להרחבה",less:"סגירה",bar:{cta:"לקבוע שיחה",wa:"וואטסאפ",call:"חיוג"}};
+window.SITE.en.jump={title:"Where would you like to go?",items:[
+ ["about","About me","Who I am and my background",1],["real","AI in practice","What businesses already do today",1],
+ ["work","What I do","Building, streamlining and training"],["hours","6 hours with me","Plan a workshop or 1:1 support"],
+ ["build","Examples","What I can build for you"],["faq","FAQ","Short answers"]],
+ more:"Show more",less:"Show less",bar:{cta:"Book a call",wa:"WhatsApp",call:"Call"}};

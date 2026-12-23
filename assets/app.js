@@ -87,18 +87,20 @@
       <div class="acts rv" style="--d:760"><a class="btn light" href="#contact">${esc(h.cta)} ${AR}</a>${h.ctaNote?`<span class="note">${esc(h.ctaNote)}</span>`:''}</div>
     </div></section>
 
+    <nav class="jump" aria-label="${esc(t.jump.title)}"><div class="wrap"><h2 class="jt rv">${esc(t.jump.title)}</h2><div class="jgrid">${t.jump.items.map((j,i)=>`<a class="jtile rv${j[3]?' hot':''}" style="--d:${i*70}" href="${j[0]=='about'?link('about.html'):'#'+j[0]}" data-jump="${j[0]}"><b>${esc(j[1])}</b><span>${esc(j[2])}</span><i aria-hidden="true">${lang=='he'?'&larr;':'&rarr;'}</i></a>`).join('')}</div></div></nav>
+
     <section class="intro sec"><div class="wrap">
       <div class="rv"><span class="eyebrow">${esc(t.aboutTeaser.title)}</span><h2>${esc(t.brand)}</h2></div>
       <div class="rv" style="--d:150">${h.intro.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
     </div></section>
 
-    <section class="sec" id="work"><div class="wrap">
+    <section class="sec" id="work" data-fold><div class="wrap">
       <div class="sec-head"><h2 class="rv">${esc(t.pillars.title)}</h2></div>
       <div class="cards">${t.pillars.items.map((p,i)=>`<article class="card rv" style="--d:${i*120}"><div class="img">${media('p'+i,p[0])}</div>
         <span class="eyebrow">0${i+1}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></article>`).join('')}</div>
     </div></section>
 
-    <section class="sec hours" id="hours"><div class="wrap">
+    <section class="sec hours" id="hours" data-fold><div class="wrap">
       <div class="ruler rv" id="ruler">${bgw(33)}<h2>${esc(how.rulerTitle)}</h2><p class="rs">${esc(how.rulerSub)}</p>
         <div class="hrs"><span class="clock" aria-hidden="true"><b id="clock">0:00</b><small>${lang=='he'?'שעות':'hours'}</small></span><div class="hgrid">${[1,2,3,4,5,6].map(n=>`<span style="--n:${n}"><b>${n}</b>${lang=='he'?'שעה':'hour'}</span>`).join('')}</div></div>
         ${how.ruler.map((row,ri)=>{let i=0,at=0;return `<div class="rrow ex-row" data-p="${ri}" role="button" tabindex="0" title="${esc(t.builder.copy)}"><span class="who">${esc(row[0])}<em>${esc(t.builder.copy)} ↓</em></span><div class="bar">${row[1].map(sg=>`<span class="seg ${sg[0]}" style="grid-column:span ${Math.round(sg[1]*2)};--i:${i++};--at:${(at+=sg[1])-sg[1]};--len:${sg[1]}"><b>${esc(sg[2])}</b><small>${esc(dur(sg[1]))}</small></span>`).join('')}</div></div>`}).join('')}
@@ -119,17 +121,17 @@
       </div></article>`).join('')}<article class="ex more"><div class="in"><span class="tag">${esc(cs.label)}</span><h3>${esc(cs.more.title)}</h3><p>${esc(cs.more.text)}</p><a class="lnk" href="#contact">${esc(cs.more.cta)} ${AR}</a></div></article></div>
     </div></section>
 
-    <section class="real sec" id="real"><div class="wrap">
+    <section class="real sec" id="real" data-fold><div class="wrap">
       <div class="sec-head"><div><h2 class="rv">${esc(r.title)}</h2><p class="lead rv" style="--d:100">${esc(r.sub)}</p></div></div>
       <div class="real-grid">${r.items.map(realCard).join('')}</div>
     </div></section>
 
-    <section class="how sec" id="how"><div class="wrap">
+    <section class="how sec" id="how" data-fold><div class="wrap">
       <div class="sec-head"><div><h2 class="rv">${esc(how.title)}</h2><p class="lead rv" style="--d:100">${esc(how.sub)}</p></div></div>
       <div class="grid">${how.steps.map((s,i)=>`<div class="step rv" style="--d:${i*120}"><span class="n">0${i+1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('')}</div>
     </div></section>
 
-    <section class="reasons sec"><div class="wrap">
+    <section class="reasons sec" data-fold><div class="wrap">
       <div class="img rv">${media('reasons')}</div>
       <div><h2 class="rv">${esc(t.promise.title)}</h2><ol>${t.promise.items.map((p,i)=>`<li class="rv" style="--d:${i*120}">${esc(p)}</li>`).join('')}</ol>
       <p class="wink rv" style="--d:400"><i aria-hidden="true">&#9786;</i><span>${esc(t.wink)}</span></p></div>
@@ -140,12 +142,30 @@
       <div class="txt"><span class="eyebrow">${esc(t.nav.about)}</span><h2>${esc(t.aboutTeaser.title)}</h2><p class="lead">${esc(t.aboutTeaser.text)}</p>
       <a class="lnk" href="${link('about.html')}">${esc(t.aboutTeaser.link)} ${AR}</a></div><div class="img">${media('teaser')}</div></div></div></section>
 
-    <section class="faq sec" id="faq" style="padding-top:0"><div class="wrap">
+    <section class="faq sec" id="faq" style="padding-top:0" data-fold><div class="wrap">
       <div><h2 class="rv">${esc(t.faq.title)}</h2><p class="lead rv" style="--d:100">${esc(t.faq.sub)}</p></div>
       <div>${t.faq.items.map((f,i)=>`<details class="qa rv" style="--d:${Math.min(i,5)*60}"${i==0?' open':''}><summary>${esc(f[0])}<span class="pm"></span></summary><div class="ans">${esc(f[1])}</div></details>`).join('')}</div>
     </div></section>
-    </main>`+contact(t)}
+    </main>`+contact(t)+mbar(t)}
 
+  function mbar(t){const C=SITE.contact,B=t.jump.bar,ph=(C.phone||'').replace(/\D/g,''),wa=ph?'https://wa.me/'+ph.replace(/^0/,'972'):'';
+    return `<div class="mbar" id="mbar"><a class="mb-cta" href="#contact">${esc(B.cta)}</a>${wa?`<a class="mb-ic wa" href="${wa}" target="_blank" rel="noopener" aria-label="${esc(B.wa)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>`:''}${ph?`<a class="mb-ic" href="tel:${ph}" aria-label="${esc(B.call)}"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>`:''}</div>`}
+  function wireFold(){const J=SITE[lang].jump,mq=matchMedia('(max-width:760px)'),secs=[...document.querySelectorAll('section[data-fold]')];if(!secs.length)return;
+    const open=JSON.parse(sessionStorage.getItem('fold')||'{}');
+    secs.forEach((s,i)=>{const id=s.id||'f'+i,w=s.querySelector('.wrap');w.id=w.id||'fw-'+id;
+      const b=document.createElement('button');b.type='button';b.className='fold-btn';b.setAttribute('aria-controls',w.id);s.appendChild(b);
+      const set=o=>{s.classList.toggle('folded',mq.matches&&!o);b.hidden=!mq.matches;b.setAttribute('aria-expanded',String(!!o||!mq.matches));
+        b.innerHTML=`<span>${esc(o?J.less:J.more)}</span><i aria-hidden="true">${o?'&uarr;':'&darr;'}</i>`};
+      s._fold=o=>{open[id]=o;try{sessionStorage.setItem('fold',JSON.stringify(open))}catch(e){}set(o)};
+      b.onclick=()=>{const o=!s.classList.contains('folded');s._fold(!o);if(o)s.scrollIntoView({behavior:STILL()?'auto':'smooth',block:'start'})};
+      s.addEventListener('focusin',e=>{if(s.classList.contains('folded')&&e.target!==b)s._fold(true)});
+      set(!!open[id]);mq.addEventListener('change',()=>set(!!open[id]))});
+    const go=h=>{const s=h&&h.length>1&&document.getElementById(h.slice(1));const sec=s&&s.closest('section[data-fold]');if(sec&&sec.classList.contains('folded'))sec._fold(true)};
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>go(a.getAttribute('href'))));
+    addEventListener('hashchange',()=>go(location.hash));if(location.hash){go(location.hash);setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView(),60)}
+    const bar=document.getElementById('mbar'),ct=document.getElementById('contact');
+    if(bar&&ct){let past=false;new IntersectionObserver(es=>es.forEach(x=>bar.classList.toggle('away',x.isIntersecting)),{threshold:.05}).observe(ct);
+      const onS=()=>{const p=scrollY>innerHeight*.6;if(p!==past){past=p;bar.classList.toggle('on',p);document.documentElement.classList.toggle('has-mbar',p)}};onS();addEventListener('scroll',onS,{passive:true})}}
   function toolLogo(n){const I=(SITE.toolIcons||{})[n],M=(SITE.toolMono||{})[n];
     const P=(SITE.toolImgs||{})[n];if(P)return `<img class="tl img${n=='Runway'?' inv':''}" src="${esc(P)}" width="18" height="18" alt="">`;
     if(I)return `<svg class="tl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="${I.d}" fill="${I.c||'currentColor'}"/></svg>`;
@@ -206,7 +226,7 @@
     lb.addEventListener('click',e=>{const d=e.target.closest('[data-lb]');if(d){d.dataset.lb=='x'?lb.close():show(i+(+d.dataset.lb)*(document.dir=='rtl'?-1:1))}else if(e.target==lb)lb.close()});
     lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();show(i+((e.key=='ArrowRight')==(document.dir=='rtl')?-1:1))}});
     lb.addEventListener('close',()=>{if(from)from.focus()})}
-  function wire(){wireA11y();wireTheme();wireGallery();
+  function wire(){wireA11y();wireTheme();wireGallery();wireFold();
     const hdr=document.getElementById('hdr');
     const onS=()=>hdr.classList.toggle('scrolled',scrollY>20);onS();addEventListener('scroll',onS,{passive:true});
     document.getElementById('burger').onclick=()=>hdr.classList.toggle('open');
